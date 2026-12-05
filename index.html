@@ -1528,7 +1528,90 @@
       // чтобы абзац действия «ТИТР: Москва» не превратился в реплику персонажа «ТИТР»
       var m = t.match(/^([^:]{1,50}):/);
       if(m && isUpperLine(m[1])) t = m[1].charAt(0) + m[1].slice(1).toLowerCase() + t.slice(m[1].length);
+      // и чтобы ремарка «Сцена пуста…» или «Акт…» не стала заголовком: невидимый символ в начале
+      if(/^(?:АКТ|ACT|СЦЕНА|SCENE)\s/i.test(t)) t = '\u2060' + t;
       return t;
+    }
+
+    // --- пьеса «Имя (ремарка) — реплика» или «ИМЯ (ремарка). Реплика», ремарки отдельными абзацами (часто курсивом) ---
+    // Разбор начинается с первой реплики: титул, список действующих лиц и вступление отбрасываются.
+    var RX_DASH_LINE = /^([A-ZА-ЯЁ0-9][A-Za-zА-Яа-яЁё0-9.\-]*(?: [A-Za-zА-Яа-яЁё0-9.\-]+){0,3})\s*((?:\([^)]*\)\s*)*)(?:—|–|\s-)\s*(\S[\s\S]*)$/;
+    var RX_CAST = /^(?:действующие лица|персонажи|список (?:действующих лиц|персонажей)|действуют)\s*[:.]?$/i;
+    var RX_PLAY_HEAD = /^(действие|акт|часть|картина|сцена|явление|эпизод)\s+(?:\d+|[IVXLC]+|(?:перв|втор|трет|четв[её]рт|пят|шест|седьм|восьм|девят|десят|одиннадцат|двенадцат)[а-яё]*)(?=$|[\s.:,—–-])[^—–]{0,40}$/i;
+
+    // «ГОЛОС. Алло…», «ВОР (очень удивлен). Мария…» — имя прописными, затем точка
+    var RX_CAPS_DOT_LINE = /^([A-ZА-ЯЁ][A-ZА-ЯЁ0-9\-]*(?: [A-ZА-ЯЁ0-9\-]+){0,3})\s*((?:\([^)]*\)\s*)*)\.\s*(\S[\s\S]*)$/;
+
+    function dashMatch(t){
+      var m = t.match(RX_CAPS_DOT_LINE) || t.match(RX_DASH_LINE);
+      if(!m) return null;
+      var name = m[1].replace(/\s+/g, ' ').trim();
+      if(name.length > 40 || name.split(' ').length > 4) return null;
+      return {name: name, key: name.toUpperCase().replace(/\.+$/, ''), paren: m[2].replace(/\s+/g, ' ').trim(), text: m[3].trim()};
+    }
+    function isPlayHead(p){ return !p.italic && p.text.length <= 60 && RX_PLAY_HEAD.test(p.text); }
+
+    // paras: [{text, italic, bold}] — абзацы по порядку; italic/bold известны только для .docx
+    function dashPlay(paras){
+      if(!paras.length) return '';
+      var cnt = {};
+      var ms = paras.map(function(p){
+        if(p.italic || isPlayHead(p)) return null;
+        var m = dashMatch(p.text);
+        if(m) cnt[m.key] = (cnt[m.key] || 0) + 1;
+        return m;
+      });
+      // реплика: имя встречается хотя бы дважды или выделено жирным
+      function isRep(i){ var m = ms[i]; return !!m && (cnt[m.key] >= 2 || paras[i].bold); }
+      var from = 0;
+      for(var c = 0; c < paras.length; c++) if(RX_CAST.test(paras[c].text.trim())){
+        from = c + 1;
+        // список действующих лиц: короткие абзацы до первой ремарки, заголовка или длинного абзаца
+        while(from < paras.length && !paras[from].italic && !isPlayHead(paras[from]) &&
+              paras[from].text.length <= 150 && (ms[from] || paras[from].text.length <= 80)) from++;
+        break;
+      }
+      var start = -1;
+      for(var i = from; i < paras.length; i++) if(isRep(i)){ start = i; break; }
+      if(start < 0) return '';
+      var out = [], actN = 0, scN = 0;
+      function head(t){
+        t = t.replace(/[.:]\s*$/, '');
+        if(/^(действие|акт|часть)/i.test(t)){ actN++; out.push('АКТ ' + actN + '. ' + t); }
+        else { scN++; out.push('СЦЕНА ' + scN + '. ' + t); }
+      }
+      // заголовки «Действие первое», «Картина 1» прямо перед первой репликой сохраняем — для оглавления
+      paras.slice(from, start).filter(isPlayHead).slice(-2).forEach(function(p){ head(p.text); });
+      for(var k = start; k < paras.length; k++){
+        var p = paras[k];
+        if(isPlayHead(p)){ head(p.text); continue; }
+        if(isRep(k)){
+          var m = ms[k];
+          out.push(m.key + ': ' + (m.paren ? m.paren + ' ' : '') + joinParts([m.text]));
+        } else {
+          var t = joinParts([p.text]);
+          if(t) out.push(fixAction(t));
+        }
+      }
+      return out.join('\n\n');
+    }
+
+    // Строки текста/PDF → абзацы: по пустым строкам; новая реплика «Имя — …» тоже начинает абзац
+    // perLine: каждая строка — отдельный абзац (текст скопирован из Word, строки не переносились)
+    function linesToBlocks(lines, perLine){
+      var blocks = [], cur = null, minInd = Infinity;
+      lines.forEach(function(l){ if(l.t && l.ind < minInd) minInd = l.ind; });
+      lines.forEach(function(l){
+        var t = l.t;
+        if(!t){ cur = null; return; }
+        if(perLine){ blocks.push({parts: [t]}); return; }
+        var prevEnds = cur && /[.!?…»")]$/.test(cur.parts[cur.parts.length - 1]);
+        // новый абзац: пустая строка, отступ первой строки или новая реплика после конца предложения
+        var indented = (l.ind || 0) >= minInd + 2;
+        if(!cur || indented || (prevEnds && dashMatch(t))){ cur = {parts: []}; blocks.push(cur); }
+        cur.parts.push(t);
+      });
+      return blocks.map(function(b){ return {text: joinParts(b.parts), italic: false, bold: false}; });
     }
 
     function buildText(els){
@@ -1555,13 +1638,17 @@
     function countLines(parsed){ return parsed.entries.filter(function(e){ return e.type === 'line'; }).length; }
 
     // Выбирает лучший разбор: обычная пьеса «ИМЯ: реплика» или сценарий
-    function choose(internal, paras, hint, title){
+    function choose(internal, paras, hint, title, dashText){
       var ip = parseScript(internal.text);
       var els = toElements(paras);
       var sText = buildText(els);
       var sp = parseScript(sText);
       var iL = countLines(ip), sL = countLines(sp);
       var heads = els.filter(function(e){ return e.type === 'scene'; }).length;
+      if(hint !== 'screenplay' && dashText){
+        var dp = parseScript(dashText), dL = countLines(dp);
+        if(dL >= 2 && dL > iL * 1.2 && dL >= sL) return {text: dashText, comments: [], parsed: dp, kind: 'play', title: ''};
+      }
       var useS = sL > 0 && (hint === 'screenplay' || sL > iL * 1.2 || (heads >= 2 && sL >= iL));
       if(useS) return {text: sText, comments: [], parsed: sp, kind: 'screenplay', title: title || ''};
       return {text: internal.text, comments: internal.comments || [], parsed: ip, kind: 'play', title: ''};
@@ -1598,7 +1685,8 @@
       var ex = extractComments(norm);
       var fp = prepFountain(norm);
       var paras = classify(textLines(fp.norm), {fountain: ext === 'fountain'});
-      return choose({text: ex.text, comments: ex.comments}, paras, ext === 'fountain' ? 'screenplay' : '', fp.title);
+      return choose({text: ex.text, comments: ex.comments}, paras, ext === 'fountain' ? 'screenplay' : '', fp.title,
+        dashPlay(linesToBlocks(textLines(ex.text), ex.text.split('\n').some(function(l){ return l.trim().length > 100; }))));
     }
 
     // --- Final Draft (.fdx) ---
@@ -1676,9 +1764,11 @@
           Array.prototype.forEach.call(sd.getElementsByTagNameNS(W, 'style'), function(st){
             var ppr = wChild(st, 'pPr'), ind = wChild(ppr, 'ind'), jc = wChild(ppr, 'jc');
             styles[wAttr(st, 'styleId')] = {name: wAttr(wChild(st, 'name'), 'val'), based: wAttr(wChild(st, 'basedOn'), 'val'),
-              left: ind ? (wAttr(ind, 'left') || wAttr(ind, 'start')) : '', jc: jc ? wAttr(jc, 'val') : ''};
+              left: ind ? (wAttr(ind, 'left') || wAttr(ind, 'start')) : '', jc: jc ? wAttr(jc, 'val') : '',
+              it: flag(wChild(wChild(st, 'rPr'), 'i')), b: flag(wChild(wChild(st, 'rPr'), 'b'))};
           });
         }
+        function flag(el){ return el ? (/^(0|false|off)$/i.test(wAttr(el, 'val')) ? '0' : '1') : ''; }
         function styleProp(id, key){
           for(var d = 0; id && styles[id] && d < 8; d++){ if(styles[id][key] !== '') return styles[id][key]; id = styles[id].based; }
           return '';
@@ -1691,27 +1781,47 @@
           var left = ind ? (wAttr(ind, 'left') || wAttr(ind, 'start')) : '';
           if(left === '') left = styleProp(sid, 'left');
           var align = jc ? wAttr(jc, 'val') : styleProp(sid, 'jc');
-          var raw = '';
+          var raw = '', runs = [];
+          var pIt = styleProp(sid, 'it') === '1', pB = styleProp(sid, 'b') === '1';
           Array.prototype.forEach.call(p.getElementsByTagNameNS(W, 'r'), function(r){
+            var rpr = wChild(r, 'rPr'), fi = flag(wChild(rpr, 'i')), fb = flag(wChild(rpr, 'b'));
+            var rt = '';
             for(var c = r.firstElementChild; c; c = c.nextElementSibling){
-              if(c.localName === 't') raw += c.textContent;
-              else if(c.localName === 'tab') raw += '\t';
-              else if(c.localName === 'br' || c.localName === 'cr') raw += ' ';
+              if(c.localName === 't') rt += c.textContent;
+              else if(c.localName === 'tab') rt += '\t';
+              else if(c.localName === 'br' || c.localName === 'cr') rt += ' ';
             }
+            raw += rt;
+            runs.push({t: rt, i: fi ? fi === '1' : pIt, b: fb ? fb === '1' : pB});
           });
+          // курсив — если им набрана бо́льшая часть абзаца; жирное — если жирным набрано имя в начале
+          var letters = 0, itLetters = 0;
+          runs.forEach(function(r){ var n = r.t.replace(/\s/g, '').length; letters += n; if(r.i) itLetters += n; });
+          var dm = dashMatch(raw.replace(/\s+/g, ' ').trim()), boldName = false;
+          if(dm){
+            var need = dm.name.replace(/\s/g, '').length, got = 0, allBold = true;
+            for(var ri = 0; ri < runs.length && got < need; ri++){
+              var n = runs[ri].t.replace(/\s/g, '').length;
+              if(n && !runs[ri].b) allBold = false;
+              got += n;
+            }
+            boldName = allBold && got >= need;
+          }
           var lead = textLines(raw)[0];
           items.push({text: raw.replace(/\s+/g, ' ').trim(), style: (styles[sid] || {}).name || sid || '',
-            ind: (parseInt(left, 10) || 0) / 144 + (lead ? lead.ind : 0), align: align});
+            ind: (parseInt(left, 10) || 0) / 144 + (lead ? lead.ind : 0), align: align,
+            italic: letters > 0 && itLetters / letters >= 0.6, bold: boldName});
         });
         var nb = items.filter(function(it){ return it.text; });
         var plain = nb.map(function(it){ return it.text; }).join('\n\n');
+        var dashText = dashPlay(nb.map(function(it){ return {text: it.text, italic: it.italic, bold: it.bold}; }));
         var typed = nb.map(function(it){ return typeFor(it.style, it.text); });
         var typedN = typed.filter(Boolean).length, cues = typed.filter(function(t){ return t === 'cue'; }).length;
         if(nb.length && typedN >= nb.length * 0.3 && cues > 0){
           var tparas = nb.map(function(it, k){
             return {type: typed[k] || (isHeading(it.text) ? 'heading' : 'action'), text: it.text, newPara: true};
           });
-          return choose({text: plain}, tparas, 'screenplay', '');
+          return choose({text: plain}, tparas, dashText ? '' : 'screenplay', '', dashText);
         }
         var lines = items.map(function(it){
           var ind = it.align === 'center' ? 30 : (it.align === 'right' || it.align === 'end') ? 50 : Math.round(it.ind);
@@ -1728,7 +1838,7 @@
           });
           lines = spaced;
         }
-        return choose({text: plain}, classify(lines, {}), '', '');
+        return choose({text: plain}, classify(lines, {}), '', '', dashText);
       });
     }
 
@@ -1790,7 +1900,7 @@
       var lines = pdfLines(pages);
       if(!lines.some(function(l){ return l.t; })) throw new Error('В PDF нет текста — похоже, это скан. Нужен PDF, сохранённый из программы, а не отсканированный.');
       var plain = lines.map(function(l){ return l.t; }).join('\n').replace(/\n{3,}/g, '\n\n');
-      return choose({text: plain}, classify(lines, {}), '', '');
+      return choose({text: plain}, classify(lines, {}), '', '', dashPlay(linesToBlocks(lines)));
     }
     function fromPdf(buf){
       return loadScript(PDFJS + 'pdf.min.js', function(){ return !!window.pdfjsLib; }).then(function(){
@@ -2301,7 +2411,7 @@
         '<div>' +
           '<div class="eyebrow">Прогонка · off-book</div>' +
           '<div class="marquee">'+(hasLib ? 'Новая<br><span>пьеса</span>' : 'Заучивание<br><span>роли</span>')+'</div>' +
-          '<div class="sub">Пьеса — имена персонажей ПРОПИСНЫМИ с двоеточием, реплики через пустую строку. ' +
+          '<div class="sub">Пьеса — «ИМЯ: реплика», «Имя (ремарка) — реплика» или «ИМЯ. Реплика», реплики отдельными абзацами. ' +
             'Сценарий в формате американки — Fountain, Final Draft (.fdx), PDF, Word (.docx) или .txt.</div>' +
         '</div>' +
         '<label class="dropzone" id="dz">' +
