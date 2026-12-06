@@ -1,18 +1,14 @@
 <!DOCTYPE html>
 <!--
-  Перед публикацией замените в тексте (на русском, английском и испанском):
-    [НАЗВАНИЕ ПРИЛОЖЕНИЯ] / [APP NAME] / [NOMBRE DE LA APLICACIÓN]   — название, как на экране входа Google
-    [ВАШЕ ИМЯ] / [YOUR NAME] / [TU NOMBRE]             — кто отвечает за приложение
-    [E-MAIL]                             — адрес для вопросов (тот же, что в Google Cloud)
-    [ДАТА] / [DATE] / [FECHA]                      — дата вступления в силу
+  Разделы на трёх языках: испанский (#es), английский (#en), русский (#ru).
   Страница должна лежать на том же домене, что и приложение, и её адрес
   нужно указать в Google Cloud → Google Auth platform → Branding → Privacy policy link.
 -->
-<html lang="ru">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Политика конфиденциальности · Privacy Policy · Política de privacidad</title>
+<title>Elenco · Política de privacidad · Privacy Policy · Политика конфиденциальности</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -47,134 +43,14 @@
 </head>
 <body>
 <main>
-<nav class="lang"><a href="#ru">Русский</a><a href="#en">English</a><a href="#es">Español</a></nav>
+<nav class="lang"><a href="#es">Español</a><a href="#en">English</a><a href="#ru">Русский</a></nav>
 <div class="doc">
-
-<section class="lang-block" id="ru" lang="ru">
-<h1>Политика конфиденциальности</h1>
-<p class="meta">MyLineMemo · действует с 06/12/2026</p>
-
-<p>MyLineMemo — бесплатное веб-приложение для заучивания ролей и совместной работы труппы с текстом пьесы. Его разработчик и ответственное лицо — Алексей Косулин, связаться можно по адресу <a href="mailto:alkosu.es@gmail.com">alkosu.es@gmail.com</a>.</p>
-<p>Коротко: у приложения нет своего сервера и базы данных. Разработчик не получает и не видит ваши тексты, комментарии и данные Google-аккаунта. Всё хранится либо в вашем браузере, либо в Google-таблице на Диске человека, который создал труппу.</p>
-
-<h2>1. Что хранится в вашем браузере</h2>
-<p>Чтобы приложение работало без регистрации, в памяти браузера (localStorage и sessionStorage) на вашем устройстве хранятся:</p>
-<ul>
-  <li>загруженные пьесы и сценарии, выбранная роль, режим и прогресс;</li>
-  <li>ваши комментарии, включая личные («Только мне»);</li>
-  <li>имя, которое вы указали для подписи комментариев, и случайный идентификатор, по которому приложение узнаёт ваши комментарии;</li>
-  <li>настройки: размер текста, ночной режим;</li>
-  <li>временный ключ доступа Google (только до закрытия вкладки и не дольше часа).</li>
-</ul>
-<p>Файлы, которые вы открываете (txt, docx, pdf, fdx, fountain), разбираются прямо в браузере и никуда не отправляются, пока вы сами не создадите труппу. Эти данные не передаются разработчику. Удалить их можно, удалив пьесу в «Моих пьесах» или очистив данные сайта в браузере.</p>
-
-<h2>2. Совместная работа через Google Диск</h2>
-<p>Если вы создаёте труппу или присоединяетесь к ней, приложение работает с Google от вашего имени.</p>
-<ul>
-  <li><b>Вход через Google.</b> Приложение запрашивает только доступ <code>drive.file</code>: к файлам, которые оно само создало, и к файлам, которые вы явно выбрали в окне Google. Доступа к другим файлам вашего Диска, почте, контактам и профилю у приложения нет. Ваш адрес электронной почты приложение не получает.</li>
-  <li><b>Создание труппы.</b> На Google Диске создателя создаётся таблица с названием пьесы. В неё записываются текст пьесы и служебная информация. Доступ к таблице открывается всем, у кого есть ссылка, с правом редактирования, — иначе участники не смогут добавлять комментарии.</li>
-  <li><b>Общие комментарии</b> («Видят все») записываются в эту таблицу: текст комментария, место в пьесе и фрагмент текста вокруг него, указанное вами имя, роль, случайный идентификатор автора и время. Их видят все, у кого есть ссылка на труппу.</li>
-  <li><b>Удаление и правка</b> общего комментария добавляют в таблицу новую строку-отметку. Прежняя строка остаётся в таблице, пока создатель труппы не удалит её вручную.</li>
-  <li><b>Личные комментарии</b> («Только мне») в таблицу не попадают.</li>
-</ul>
-<p>Таблица труппы находится в Google-аккаунте её создателя, и он распоряжается ею: может закрыть доступ, удалить строки или всю таблицу. Хранение и защиту этих данных обеспечивает Google по своей <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">политике конфиденциальности</a>.</p>
-<p>Использование и передача приложением информации, полученной из Google API, соответствуют <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>, включая требования об ограниченном использовании (Limited Use). Данные Google используются только для работы функций приложения, не продаются, не используются для рекламы и не передаются третьим лицам, кроме случаев, описанных выше.</p>
-
-<h2>3. Сторонние сервисы</h2>
-<table>
-  <thead><tr><th>Сервис</th><th>Зачем</th><th>Что получает</th></tr></thead>
-  <tbody>
-    <tr><td>Google (вход, Sheets API, Drive API, Picker)</td><td>совместная работа труппы</td><td>данные из раздела 2, IP-адрес</td></tr>
-    <tr><td>Google Fonts</td><td>шрифты оформления</td><td>IP-адрес, данные браузера</td></tr>
-    <tr><td>cdnjs (Cloudflare)</td><td>QR-код приглашения, чтение PDF</td><td>IP-адрес, данные браузера</td></tr>
-    <tr><td>Хостинг приложения</td><td>доставка страниц</td><td>IP-адрес и технические журналы хостинга</td></tr>
-  </tbody>
-</table>
-<p>Приложение не использует аналитику, рекламу и собственные cookie. Сервисы Google могут устанавливать свои cookie при входе.</p>
-
-<h2>4. Основания и сроки</h2>
-<p>Данные обрабатываются, чтобы предоставить функции, которые вы сами запускаете: сохранение пьес, комментарии, совместную работу. Данные в браузере хранятся, пока вы их не удалите. Данные в таблице труппы хранятся, пока их не удалит создатель труппы.</p>
-
-<h2>5. Ваши права и управление данными</h2>
-<ul>
-  <li>Удалить пьесу и свои локальные данные — «Мои пьесы» → «⋯» → «Удалить» или очистка данных сайта в браузере.</li>
-  <li>Отозвать доступ приложения к Google-аккаунту — на странице <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">myaccount.google.com/permissions</a>.</li>
-  <li>Удалить свой общий комментарий — в приложении; удалить строки из таблицы окончательно — попросите создателя труппы.</li>
-  <li>По вопросам о данных, а также чтобы воспользоваться правами по GDPR (доступ, исправление, удаление, ограничение, возражение), пишите на <a href="mailto:alkosu.es@gmail.com">alkosu.es@gmail.com</a>. Вы также можете подать жалобу в надзорный орган по защите данных, в Испании — <a href="https://www.aepd.es" target="_blank" rel="noopener">AEPD</a>.</li>
-</ul>
-
-<h2>6. Дети</h2>
-<p>Приложение не предназначено для детей младше 14 лет без участия родителей или законных представителей.</p>
-
-<h2>7. Изменения</h2>
-<p>Если политика изменится, новая версия будет опубликована на этой странице с новой датой.</p>
-</section>
-
-<section class="lang-block" id="en" lang="en">
-<h1>Privacy Policy</h1>
-<p class="meta">MyLineMemo · effective 06-12-2026</p>
-
-<p>MyLineMemo is a free web app for learning roles and for a theatre company to work together on a script. It is developed and operated by Aleksei Kosulin, who can be reached at <a href="mailto:alkosu.es@gmail.com">alkosu.es@gmail.com</a>.</p>
-<p>In short: the app has no server or database of its own. The developer does not receive or see your scripts, comments or Google account data. Everything is stored either in your browser or in a Google Sheet in the Drive of the person who created the company.</p>
-
-<h2>1. What is stored in your browser</h2>
-<p>To work without registration, the app keeps the following in your browser's storage (localStorage and sessionStorage) on your device:</p>
-<ul>
-  <li>imported plays and screenplays, your selected role, mode and progress;</li>
-  <li>your comments, including private ones (“Only me”);</li>
-  <li>the name you entered to sign your comments, and a random identifier used to recognize your comments;</li>
-  <li>settings such as text size and night mode;</li>
-  <li>a temporary Google access token (until the tab is closed, for at most one hour).</li>
-</ul>
-<p>Files you open (txt, docx, pdf, fdx, fountain) are parsed in your browser and are not sent anywhere unless you create a company. This data is not sent to the developer. You can delete it by removing the play in “My plays” or by clearing the site's data in your browser.</p>
-
-<h2>2. Working together through Google Drive</h2>
-<p>When you create or join a company, the app acts with Google on your behalf.</p>
-<ul>
-  <li><b>Sign in with Google.</b> The app requests only the <code>drive.file</code> scope: access to files the app created and files you explicitly select in Google's file picker. It has no access to other files in your Drive, your email, contacts or profile. The app does not receive your email address.</li>
-  <li><b>Creating a company.</b> A spreadsheet named after the play is created in the creator's Google Drive, holding the script text and technical information. It is shared as “Anyone with the link can edit”, so that members can add comments.</li>
-  <li><b>Shared comments</b> (“Everyone sees”) are written to that spreadsheet: the comment text, its position in the script and the surrounding text, the name you entered, the role, a random author identifier and a timestamp. Anyone with the company link can see them.</li>
-  <li><b>Editing or deleting</b> a shared comment adds a new marker row. The earlier row stays in the spreadsheet until the company creator removes it manually.</li>
-  <li><b>Private comments</b> (“Only me”) are never written to the spreadsheet.</li>
-</ul>
-<p>The company spreadsheet lives in its creator's Google account, and the creator controls it: they can restrict access, delete rows or delete the whole spreadsheet. Google stores and protects this data under its own <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy Policy</a>.</p>
-<p>The app's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements. Google user data is used only to provide the app's features, is never sold, is not used for advertising, and is not shared with third parties except as described above.</p>
-
-<h2>3. Third-party services</h2>
-<table>
-  <thead><tr><th>Service</th><th>Purpose</th><th>What it receives</th></tr></thead>
-  <tbody>
-    <tr><td>Google (Sign-In, Sheets API, Drive API, Picker)</td><td>company collaboration</td><td>data in section 2, IP address</td></tr>
-    <tr><td>Google Fonts</td><td>typefaces</td><td>IP address, browser details</td></tr>
-    <tr><td>cdnjs (Cloudflare)</td><td>invitation QR code, PDF reading</td><td>IP address, browser details</td></tr>
-    <tr><td>App hosting</td><td>serving the pages</td><td>IP address and the host's technical logs</td></tr>
-  </tbody>
-</table>
-<p>The app uses no analytics, no advertising and no cookies of its own. Google services may set their own cookies when you sign in.</p>
-
-<h2>4. Purpose and retention</h2>
-<p>Data is processed only to provide features you choose to use: saving plays, comments and collaboration. Data in your browser stays until you delete it. Data in a company spreadsheet stays until the company creator deletes it.</p>
-
-<h2>5. Your rights and controls</h2>
-<ul>
-  <li>Delete a play and its local data: “My plays” → “⋯” → “Delete”, or clear the site's data in your browser.</li>
-  <li>Revoke the app's access to your Google account at <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">myaccount.google.com/permissions</a>.</li>
-  <li>Delete your shared comment in the app; to remove rows from the spreadsheet permanently, ask the company creator.</li>
-  <li>For questions about your data, or to exercise your GDPR rights (access, rectification, erasure, restriction, objection), write to <a href="mailto:alkosu.es@gmail.com">alkosu.es@gmail.com</a>. You may also lodge a complaint with a data protection authority; in Spain this is the <a href="https://www.aepd.es" target="_blank" rel="noopener">AEPD</a>.</li>
-</ul>
-
-<h2>6. Children</h2>
-<p>The app is not intended for children under 14 without the involvement of a parent or guardian.</p>
-
-<h2>7. Changes</h2>
-<p>If this policy changes, the new version will be published on this page with a new effective date.</p>
-</section>
 
 <section class="lang-block" id="es" lang="es">
 <h1>Política de privacidad</h1>
-<p class="meta">MyLineMemo · vigente desde el 06-12-2026</p>
+<p class="meta">Elenco · vigente desde el 6 de diciembre de 2026</p>
 
-<p>MyLineMemo es una aplicación web gratuita para aprender papeles y para que una compañía de teatro trabaje en común con el texto de una obra. La desarrolla y es responsable de ella Aleksei Kosulin, con quien puedes contactar en <a href="mailto:alkosu.es@gmail.com">alkosu.es@gmail.com</a>.</p>
+<p>Elenco es una aplicación web gratuita para aprender papeles y para que una compañía de teatro trabaje en común con el texto de una obra. La desarrolla y es responsable de ella Aleksei Kosulin, con quien puedes contactar en <a href="mailto:alkosu.es@gmail.com">alkosu.es@gmail.com</a>.</p>
 <p>En resumen: la aplicación no tiene servidor ni base de datos propios. El desarrollador no recibe ni ve tus textos, tus comentarios ni los datos de tu cuenta de Google. Todo se guarda en tu navegador o en una hoja de cálculo de Google en el Drive de la persona que creó la compañía.</p>
 
 <h2>1. Qué se guarda en tu navegador</h2>
@@ -192,7 +68,7 @@
 <p>Cuando creas una compañía o te unes a una, la aplicación actúa con Google en tu nombre.</p>
 <ul>
   <li><b>Inicio de sesión con Google.</b> La aplicación solo solicita el permiso <code>drive.file</code>: acceso a los archivos que ella misma ha creado y a los que tú eliges expresamente en la ventana de Google. No tiene acceso a otros archivos de tu Drive, a tu correo, a tus contactos ni a tu perfil. La aplicación no recibe tu dirección de correo electrónico.</li>
-  <li><b>Crear una compañía.</b> En el Google Drive de quien la crea se genera una hoja de cálculo con el nombre de la obra. En ella se guardan el texto de la obra e información técnica. La hoja se comparte como «Cualquier persona con el enlace puede editar»; de lo contrario, los miembros no podrían añadir comentarios.</li>
+  <li><b>Crear una compañía.</b> En el Google Drive de quien la crea se genera una hoja de cálculo llamada «Elenco — título de la obra». En ella se guardan el texto de la obra e información técnica. La hoja se comparte como «Cualquier persona con el enlace puede editar»; de lo contrario, los miembros no podrían añadir comentarios.</li>
   <li><b>Comentarios compartidos</b> («Todos»): se guardan en esa hoja el texto del comentario, su posición en la obra y el fragmento de texto que lo rodea, el nombre que indicaste, el papel, un identificador aleatorio del autor y la fecha y hora. Los ve cualquiera que tenga el enlace de la compañía.</li>
   <li><b>Editar o eliminar</b> un comentario compartido añade a la hoja una nueva fila de marca. La fila anterior permanece en la hoja hasta que quien creó la compañía la borre manualmente.</li>
   <li><b>Los comentarios privados</b> («Solo yo») nunca se guardan en la hoja.</li>
@@ -230,7 +106,127 @@
 <p>Si esta política cambia, la nueva versión se publicará en esta página con una nueva fecha de entrada en vigor.</p>
 </section>
 
-<a class="back" href="./">← Открыть приложение · Open the app · Abrir la aplicación</a>
+<section class="lang-block" id="en" lang="en">
+<h1>Privacy Policy</h1>
+<p class="meta">Elenco · effective 6 December 2026</p>
+
+<p>Elenco is a free web app for learning roles and for a theatre company to work together on a script. It is developed and operated by Aleksei Kosulin, who can be reached at <a href="mailto:alkosu.es@gmail.com">alkosu.es@gmail.com</a>.</p>
+<p>In short: the app has no server or database of its own. The developer does not receive or see your scripts, comments or Google account data. Everything is stored either in your browser or in a Google Sheet in the Drive of the person who created the company.</p>
+
+<h2>1. What is stored in your browser</h2>
+<p>To work without registration, the app keeps the following in your browser's storage (localStorage and sessionStorage) on your device:</p>
+<ul>
+  <li>imported plays and screenplays, your selected role, mode and progress;</li>
+  <li>your comments, including private ones (“Only me”);</li>
+  <li>the name you entered to sign your comments, and a random identifier used to recognize your comments;</li>
+  <li>settings such as text size and night mode;</li>
+  <li>a temporary Google access token (until the tab is closed, for at most one hour).</li>
+</ul>
+<p>Files you open (txt, docx, pdf, fdx, fountain) are parsed in your browser and are not sent anywhere unless you create a company. This data is not sent to the developer. You can delete it by removing the play in “My plays” or by clearing the site's data in your browser.</p>
+
+<h2>2. Working together through Google Drive</h2>
+<p>When you create or join a company, the app acts with Google on your behalf.</p>
+<ul>
+  <li><b>Sign in with Google.</b> The app requests only the <code>drive.file</code> scope: access to files the app created and files you explicitly select in Google's file picker. It has no access to other files in your Drive, your email, contacts or profile. The app does not receive your email address.</li>
+  <li><b>Creating a company.</b> A spreadsheet named “Elenco — play title” is created in the creator's Google Drive, holding the script text and technical information. It is shared as “Anyone with the link can edit”, so that members can add comments.</li>
+  <li><b>Shared comments</b> (“Everyone sees”) are written to that spreadsheet: the comment text, its position in the script and the surrounding text, the name you entered, the role, a random author identifier and a timestamp. Anyone with the company link can see them.</li>
+  <li><b>Editing or deleting</b> a shared comment adds a new marker row. The earlier row stays in the spreadsheet until the company creator removes it manually.</li>
+  <li><b>Private comments</b> (“Only me”) are never written to the spreadsheet.</li>
+</ul>
+<p>The company spreadsheet lives in its creator's Google account, and the creator controls it: they can restrict access, delete rows or delete the whole spreadsheet. Google stores and protects this data under its own <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy Policy</a>.</p>
+<p>The app's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements. Google user data is used only to provide the app's features, is never sold, is not used for advertising, and is not shared with third parties except as described above.</p>
+
+<h2>3. Third-party services</h2>
+<table>
+  <thead><tr><th>Service</th><th>Purpose</th><th>What it receives</th></tr></thead>
+  <tbody>
+    <tr><td>Google (Sign-In, Sheets API, Drive API, Picker)</td><td>company collaboration</td><td>data in section 2, IP address</td></tr>
+    <tr><td>Google Fonts</td><td>typefaces</td><td>IP address, browser details</td></tr>
+    <tr><td>cdnjs (Cloudflare)</td><td>invitation QR code, PDF reading</td><td>IP address, browser details</td></tr>
+    <tr><td>App hosting</td><td>serving the pages</td><td>IP address and the host's technical logs</td></tr>
+  </tbody>
+</table>
+<p>The app uses no analytics, no advertising and no cookies of its own. Google services may set their own cookies when you sign in.</p>
+
+<h2>4. Purpose and retention</h2>
+<p>Data is processed only to provide features you choose to use: saving plays, comments and collaboration. Data in your browser stays until you delete it. Data in a company spreadsheet stays until the company creator deletes it.</p>
+
+<h2>5. Your rights and controls</h2>
+<ul>
+  <li>Delete a play and its local data: “My plays” → “⋯” → “Delete”, or clear the site's data in your browser.</li>
+  <li>Revoke the app's access to your Google account at <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">myaccount.google.com/permissions</a>.</li>
+  <li>Delete your shared comment in the app; to remove rows from the spreadsheet permanently, ask the company creator.</li>
+  <li>For questions about your data, or to exercise your GDPR rights (access, rectification, erasure, restriction, objection), write to <a href="mailto:alkosu.es@gmail.com">alkosu.es@gmail.com</a>. You may also lodge a complaint with a data protection authority; in Spain this is the <a href="https://www.aepd.es" target="_blank" rel="noopener">AEPD</a>.</li>
+</ul>
+
+<h2>6. Children</h2>
+<p>The app is not intended for children under 14 without the involvement of a parent or guardian.</p>
+
+<h2>7. Changes</h2>
+<p>If this policy changes, the new version will be published on this page with a new effective date.</p>
+</section>
+
+<section class="lang-block" id="ru" lang="ru">
+<h1>Политика конфиденциальности</h1>
+<p class="meta">Elenco · действует с 6 декабря 2026 г.</p>
+
+<p>Elenco — бесплатное веб-приложение для заучивания ролей и совместной работы труппы с текстом пьесы. Его разработчик и ответственное лицо — Алексей Косулин, связаться можно по адресу <a href="mailto:alkosu.es@gmail.com">alkosu.es@gmail.com</a>.</p>
+<p>Коротко: у приложения нет своего сервера и базы данных. Разработчик не получает и не видит ваши тексты, комментарии и данные Google-аккаунта. Всё хранится либо в вашем браузере, либо в Google-таблице на Диске человека, который создал труппу.</p>
+
+<h2>1. Что хранится в вашем браузере</h2>
+<p>Чтобы приложение работало без регистрации, в памяти браузера (localStorage и sessionStorage) на вашем устройстве хранятся:</p>
+<ul>
+  <li>загруженные пьесы и сценарии, выбранная роль, режим и прогресс;</li>
+  <li>ваши комментарии, включая личные («Только мне»);</li>
+  <li>имя, которое вы указали для подписи комментариев, и случайный идентификатор, по которому приложение узнаёт ваши комментарии;</li>
+  <li>настройки: размер текста, ночной режим;</li>
+  <li>временный ключ доступа Google (только до закрытия вкладки и не дольше часа).</li>
+</ul>
+<p>Файлы, которые вы открываете (txt, docx, pdf, fdx, fountain), разбираются прямо в браузере и никуда не отправляются, пока вы сами не создадите труппу. Эти данные не передаются разработчику. Удалить их можно, удалив пьесу в «Моих пьесах» или очистив данные сайта в браузере.</p>
+
+<h2>2. Совместная работа через Google Диск</h2>
+<p>Если вы создаёте труппу или присоединяетесь к ней, приложение работает с Google от вашего имени.</p>
+<ul>
+  <li><b>Вход через Google.</b> Приложение запрашивает только доступ <code>drive.file</code>: к файлам, которые оно само создало, и к файлам, которые вы явно выбрали в окне Google. Доступа к другим файлам вашего Диска, почте, контактам и профилю у приложения нет. Ваш адрес электронной почты приложение не получает.</li>
+  <li><b>Создание труппы.</b> На Google Диске создателя создаётся таблица «Elenco — название пьесы». В неё записываются текст пьесы и служебная информация. Доступ к таблице открывается всем, у кого есть ссылка, с правом редактирования, — иначе участники не смогут добавлять комментарии.</li>
+  <li><b>Общие комментарии</b> («Видят все») записываются в эту таблицу: текст комментария, место в пьесе и фрагмент текста вокруг него, указанное вами имя, роль, случайный идентификатор автора и время. Их видят все, у кого есть ссылка на труппу.</li>
+  <li><b>Удаление и правка</b> общего комментария добавляют в таблицу новую строку-отметку. Прежняя строка остаётся в таблице, пока создатель труппы не удалит её вручную.</li>
+  <li><b>Личные комментарии</b> («Только мне») в таблицу не попадают.</li>
+</ul>
+<p>Таблица труппы находится в Google-аккаунте её создателя, и он распоряжается ею: может закрыть доступ, удалить строки или всю таблицу. Хранение и защиту этих данных обеспечивает Google по своей <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">политике конфиденциальности</a>.</p>
+<p>Использование и передача приложением информации, полученной из Google API, соответствуют <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>, включая требования об ограниченном использовании (Limited Use). Данные Google используются только для работы функций приложения, не продаются, не используются для рекламы и не передаются третьим лицам, кроме случаев, описанных выше.</p>
+
+<h2>3. Сторонние сервисы</h2>
+<table>
+  <thead><tr><th>Сервис</th><th>Зачем</th><th>Что получает</th></tr></thead>
+  <tbody>
+    <tr><td>Google (вход, Sheets API, Drive API, Picker)</td><td>совместная работа труппы</td><td>данные из раздела 2, IP-адрес</td></tr>
+    <tr><td>Google Fonts</td><td>шрифты оформления</td><td>IP-адрес, данные браузера</td></tr>
+    <tr><td>cdnjs (Cloudflare)</td><td>QR-код приглашения, чтение PDF</td><td>IP-адрес, данные браузера</td></tr>
+    <tr><td>Хостинг приложения</td><td>доставка страниц</td><td>IP-адрес и технические журналы хостинга</td></tr>
+  </tbody>
+</table>
+<p>Приложение не использует аналитику, рекламу и собственные cookie. Сервисы Google могут устанавливать свои cookie при входе.</p>
+
+<h2>4. Основания и сроки</h2>
+<p>Данные обрабатываются, чтобы предоставить функции, которые вы сами запускаете: сохранение пьес, комментарии, совместную работу. Данные в браузере хранятся, пока вы их не удалите. Данные в таблице труппы хранятся, пока их не удалит создатель труппы.</p>
+
+<h2>5. Ваши права и управление данными</h2>
+<ul>
+  <li>Удалить пьесу и свои локальные данные — «Мои пьесы» → «⋯» → «Удалить» или очистка данных сайта в браузере.</li>
+  <li>Отозвать доступ приложения к Google-аккаунту — на странице <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">myaccount.google.com/permissions</a>.</li>
+  <li>Удалить свой общий комментарий — в приложении; удалить строки из таблицы окончательно — попросите создателя труппы.</li>
+  <li>По вопросам о данных, а также чтобы воспользоваться правами по GDPR (доступ, исправление, удаление, ограничение, возражение), пишите на <a href="mailto:alkosu.es@gmail.com">alkosu.es@gmail.com</a>. Вы также можете подать жалобу в надзорный орган по защите данных, в Испании — <a href="https://www.aepd.es" target="_blank" rel="noopener">AEPD</a>.</li>
+</ul>
+
+<h2>6. Дети</h2>
+<p>Приложение не предназначено для детей младше 14 лет без участия родителей или законных представителей.</p>
+
+<h2>7. Изменения</h2>
+<p>Если политика изменится, новая версия будет опубликована на этой странице с новой датой.</p>
+</section>
+
+<a class="back" href="./">← Abrir Elenco · Open Elenco · Открыть Elenco</a>
 </div>
 </main>
 </body>
