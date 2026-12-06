@@ -92,7 +92,7 @@
   /* ---------- Main reading screen ---------- */
   .topbar{display:flex; align-items:center; gap:10px; padding:10px 12px; background:var(--stage-2); border-bottom:1px solid #2a2419; position:sticky; top:0; z-index:5;}
   .topbar .role-tag{box-sizing:border-box; height:28px; display:inline-flex; align-items:center; font-family:'Oswald',sans-serif; font-weight:600; font-size:13.2px; letter-spacing:.06em; text-transform:uppercase; padding:0 12px; border-radius:3px; color:#fff; white-space:nowrap;}
-  .mode-trigger-btn{box-sizing:border-box; height:28px; display:inline-flex; align-items:center; flex:0 1 auto; min-width:0; background:transparent; border:none; color:var(--amber-dim); font-size:14px; cursor:pointer; padding:0 4px; font-family:'Oswald',sans-serif; letter-spacing:.04em; text-transform:uppercase; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:150px;}
+  .mode-trigger-btn{box-sizing:border-box; height:28px; display:inline-flex; align-items:center; flex:0 1 auto; min-width:0; background:transparent; border:none; color:var(--amber-dim); font-size:14px; cursor:pointer; padding:0 4px; font-family:'Oswald',sans-serif; letter-spacing:.04em; text-transform:uppercase; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:220px;}
   .icon-btn{box-sizing:border-box; flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; background:transparent; border:1px solid #3a332b; color:var(--page); border-radius:4px; width:28px; height:28px; font-size:14px; cursor:pointer;}
   .mode-menu{position:absolute; top:100%; left:0; right:0; background:var(--stage-2); border-bottom:1px solid #2a2419; padding:6px 0; box-shadow:0 10px 18px rgba(0,0,0,.4); z-index:10;}
   .mode-menu-item{display:block; width:100%; text-align:left; background:transparent; border:none; color:var(--page); font-family:'Oswald',sans-serif; font-size:13px; letter-spacing:.04em; text-transform:uppercase; font-weight:500; padding:12px 18px; cursor:pointer;}
@@ -167,6 +167,19 @@
   .cmt{font-style:italic; font-size:.84em; color:var(--cmt); background:var(--cmt-bg); border-radius:3px; padding:1px 5px; margin:0 3px; cursor:pointer; white-space:pre-wrap;}
   .cmt::before{content:'\270E\00a0'; font-style:normal; opacity:.75;}
   .settings-note{font-size:11px; color:#8d8474; line-height:1.4;}
+  .legal-links, .legal-inline{display:flex; flex-wrap:wrap; justify-content:center; gap:4px 10px; font-size:12px; color:#8d8474;}
+  .legal-links a, .legal-inline a{color:#a89f8f; text-decoration:underline; text-underline-offset:2px;}
+  .legal-links a:hover, .legal-inline a:hover{color:var(--amber);}
+  .settings-panel .legal-links{justify-content:flex-start; padding-top:8px; border-top:1px solid #2a2419;}
+  .legal-inline{display:block; font-size:12px; line-height:1.5;}
+
+  /* ---------- Выбор языка ---------- */
+  .lang-pick{display:flex; flex-direction:column; gap:12px; width:100%; max-width:280px;}
+  .lang-pick .btn{width:100%; font-size:17px; padding:15px 18px;}
+  .lang-seg{display:flex; border:1px solid #3a332b; border-radius:4px; overflow:hidden;}
+  .lang-seg button{background:transparent; border:none; color:#a89f8f; font-family:'Oswald',sans-serif; font-size:13px; letter-spacing:.05em; padding:6px 11px; cursor:pointer;}
+  .lang-seg button + button{border-left:1px solid #3a332b;}
+  .lang-seg button.active{background:rgba(232,163,61,.16); color:var(--amber);}
 
   /* ---------- Мои пьесы ---------- */
   .lib-row{display:flex; align-items:stretch; border-bottom:1px solid rgba(0,0,0,.12);}
@@ -246,6 +259,441 @@
     APP_ID: ''       // Project number Cloud-проекта (только цифры)
   };
 
+  // ---- Правовые документы ----
+  // Адреса страниц политики конфиденциальности и условий использования.
+  // Относительный путь — если файлы лежат рядом с index.html; можно указать полный адрес.
+  // Пустая строка — ссылка не показывается.
+  var LEGAL = {
+    PRIVACY_URL: 'privacy.html',
+    TERMS_URL: 'terms.html'
+  };
+
+
+  // ---------------- Язык интерфейса ----------------
+  // Ключ перевода — русский текст; для en и es берётся перевод из словаря, иначе остаётся ключ.
+  // Текст пьес, имена персонажей и служебные листы Google-таблицы не переводятся.
+  var LANG_KEY = 'role-memorizer-lang';
+  var LANGS = [
+    {id: 'ru', name: 'Русский', short: 'RU'},
+    {id: 'en', name: 'English', short: 'EN'},
+    {id: 'es', name: 'Español', short: 'ES'}
+  ];
+  var I18N = {
+    en: {
+      " (с комментариями)": " (with comments)",
+      " Ваших комментариев здесь: {n} — выгрузить текст с ними перед удалением?": " You have {n} comments here — export the text with them before deleting?",
+      " Не отправлено изменений: {n} — они пропадут.": " Unsent changes: {n} — they will be lost.",
+      " Таблица труппы на Google Диске останется — вернуться можно по ссылке-приглашению.": " The company spreadsheet in Google Drive will remain — you can come back via the invitation link.",
+      ", общие комментарии труппы": ", shared company comments",
+      ", роль {role}": ", role {role}",
+      ". Комментариев: {n}": ". Comments: {n}",
+      "Google попросит подтвердить, что приложению можно работать с таблицей труппы. В открывшемся окне нажмите на таблицу труппы и затем «Выбрать». Это нужно сделать один раз.": "Google will ask you to confirm that the app may work with the company spreadsheet. In the window that opens, click the company spreadsheet and then “Select”. You only need to do this once.",
+      "Google попросит подтвердить, что приложению можно работать с таблицей труппы. В открывшемся окне нажмите на таблицу, в названии которой есть «{title}», и затем «Выбрать». Это нужно сделать один раз.": "Google will ask you to confirm that the app may work with the company spreadsheet. In the window that opens, click the spreadsheet with “{title}” in its name and then “Select”. You only need to do this once.",
+      "«{title}» будет удалена с этого устройства вместе с ролью и прогрессом.": "“{title}” will be removed from this device along with your role and progress.",
+      "Акт {n}": "Act {n}",
+      "Без имени": "No name",
+      "Без названия": "Untitled",
+      "В PDF нет текста — похоже, это скан. Нужен PDF, сохранённый из программы, а не отсканированный.": "The PDF has no text — it looks like a scan. Use a PDF saved from an app, not a scanned one.",
+      "В таблице труппы нет текста пьесы.": "The company spreadsheet has no script text.",
+      "В файле .fdx нет текста сценария.": "The .fdx file contains no script text.",
+      "В этой копии приложения не указаны ключи Google.": "Google keys are not set in this copy of the app.",
+      "В этой копии приложения не указаны ключи Google. Проверьте, что ссылка открыта в том же приложении, где создана труппа.": "Google keys are not set in this copy of the app. Make sure you opened the link in the same app where the company was created.",
+      "В этой части текста нет реплик": "There are no lines in this part of the text",
+      "Ваше имя": "Your name",
+      "Вернуться к пьесе": "Back to the play",
+      "Весь текст": "Full text",
+      "Видят все": "Everyone",
+      "Войдите через Google, чтобы отправить комментарии труппе": "Sign in with Google to send comments to your company",
+      "Войти через Google": "Sign in with Google",
+      "Войти через Google и создать": "Sign in with Google and create",
+      "Все пьесы": "All plays",
+      "Все реплики открыты · выберите «{mode}» ещё раз, чтобы скрыть": "All lines revealed · choose “{mode}” again to hide them",
+      "Вход через Google не выполнен": "Google sign-in did not complete",
+      "Входя через Google, вы соглашаетесь с {a} и {b}.": "By signing in with Google, you agree to the {a} and {b}.",
+      "Входя через Google, вы соглашаетесь с {a}.": "By signing in with Google, you agree to the {a}.",
+      "Вы": "You",
+      "Выберите таблицу труппы": "Select the company spreadsheet",
+      "Выбрана другая таблица — нужна таблица труппы": "A different spreadsheet was selected — choose the company spreadsheet",
+      "Выбрать файл": "Choose a file",
+      "Выгрузить и удалить": "Export and delete",
+      "Выгрузить с комментариями": "Export with comments",
+      "Выгрузить текст с комментариями": "Export text with comments",
+      "Выйти": "Leave",
+      "Выйти из труппы": "Leave the company",
+      "Выйти из труппы?": "Leave the company?",
+      "Готово": "Done",
+      "Готово · выберите «{mode}» ещё раз, чтобы начать сначала": "Done · choose “{mode}” again to start over",
+      "Действия с пьесой": "Play actions",
+      "Добавить пьесу": "Add a play",
+      "Долгое нажатие на слово — комментарий к этому месту. «Видят все» — для всей труппы, «Только мне» — хранится только на этом устройстве.": "Long-press a word to comment on that spot. “Everyone” is for the whole company, “Only me” is kept on this device only.",
+      "Долгое нажатие на слово — комментарий к этому месту. Нажатие на комментарий — изменить или удалить.": "Long-press a word to comment on that spot. Tap a comment to edit or delete it.",
+      "Закрыть": "Close",
+      "Заучивание": "Learn",
+      "ИВАН:\nТы сегодня приходил?\n\nМАРИЯ:\nДа, около шести.": "JOHN:\nDid you come by today?\n\nMARY:\nYes, around six.",
+      "Имя сохранено. Новые комментарии будут подписаны «{name}»": "Name saved. New comments will be signed “{name}”",
+      "Имя увидят другие рядом с вашими комментариями.": "Others will see this name next to your comments.",
+      "Как вас зовут?": "What's your name?",
+      "Как подписывать ваши комментарии": "How to sign your comments",
+      "Какую роль учим?": "Which role are you learning?",
+      "Комментарии труппы обновлены": "Company comments are up to date",
+      "Комментарий": "Comment",
+      "Комментарий к этому месту": "Comment on this spot",
+      "Комментарий сохранён на устройстве. Чтобы его увидела труппа, нажмите ☁ и войдите через Google": "Comment saved on this device. To share it with your company, tap ☁ and sign in with Google",
+      "Конфиденциальность": "Privacy",
+      "Мои пьесы": "My plays",
+      "Мои пьесы ({n})": "My plays ({n})",
+      "Моя пьеса": "My play",
+      "Моё имя: {name}": "My name: {name}",
+      "Нажмите на скрытую реплику, чтобы открыть её": "Tap a hidden line to reveal it",
+      "Нажмите на текст, чтобы открыть следующую реплику": "Tap the text to reveal the next line",
+      "Название": "Title",
+      "Название пьесы": "Play title",
+      "Например, Анна": "For example, Anna",
+      "Например, Чайка": "For example, The Seagull",
+      "Настройки": "Settings",
+      "Не отправлено: {n}": "Not sent: {n}",
+      "Не переименовывайте листы и не меняйте порядок колонок: приложение читает их по названиям": "Do not rename the sheets or reorder the columns: the app reads them by name",
+      "Не получилось открыть доступ к таблице автоматически (так бывает в рабочих аккаунтах). Откройте таблицу через настройки приложения → «Открыть таблицу труппы» → «Настройки доступа» и выберите «Все, у кого есть ссылка» — «Редактор».": "Couldn't share the spreadsheet automatically (this happens with work accounts). Open it from the app settings → “Open company spreadsheet” → “Share”, and under General access choose “Anyone with the link” — “Editor”.",
+      "Не удалось загрузить модуль чтения PDF. Проверьте интернет.": "Could not load the PDF reader. Check your internet connection.",
+      "Не удалось найти реплики": "No lines found",
+      "Не удалось прочитать файл": "Could not read the file",
+      "Не удалось создать таблицу": "Could not create the spreadsheet",
+      "Нет связи с таблицей труппы — нажмите, чтобы повторить": "Can't reach the company spreadsheet — tap to retry",
+      "Новая": "New",
+      "Новый комментарий": "New comment",
+      "Ночной режим": "Night mode",
+      "Обновляю комментарии труппы": "Updating company comments",
+      "Обновляю комментарии…": "Updating comments…",
+      "Оглавление": "Contents",
+      "Окно выбора ещё загружается — попробуйте ещё раз": "The file picker is still loading — please try again",
+      "Открываю пьесу…": "Opening the play…",
+      "Открыть": "Open",
+      "Открыть таблицу труппы": "Open company spreadsheet",
+      "Отмена": "Cancel",
+      "Отправьте ссылку в чат труппы. По ней откроется «{title}» со всеми общими комментариями. Читать можно сразу, а чтобы писать комментарии для всех, актёр один раз входит через Google.": "Send the link to your company chat. It opens “{title}” with all shared comments. Anyone can read right away; to write comments for everyone, an actor signs in with Google once.",
+      "Ошибка {n}": "Error {n}",
+      "Память браузера заполнена. Удалите ненужные пьесы в «Мои пьесы».": "Browser storage is full. Delete plays you no longer need in “My plays”.",
+      "Переименовать": "Rename",
+      "Поделиться": "Share",
+      "Подключаюсь к Google — нажмите ещё раз через пару секунд": "Connecting to Google — tap again in a couple of seconds",
+      "Показать/скрыть сцены": "Show/hide scenes",
+      "Понятно": "OK",
+      "Попробуйте выбрать его ещё раз.": "Try selecting it again.",
+      "Последний шаг": "One last step",
+      "Пригласить труппу": "Invite your company",
+      "Пригласить труппу — общий текст и комментарии": "Invite your company — shared text and comments",
+      "Пробую связаться с таблицей ещё раз…": "Trying to reach the spreadsheet again…",
+      "Проверьте интернет и попробуйте открыть ссылку ещё раз.": "Check your internet connection and try opening the link again.",
+      "Прогонка · off-book": "Run-through · off-book",
+      "Продолжить": "Continue",
+      "Пьеса": "Play",
+      "Пьеса «{title}» для репетиций": "“{title}” for rehearsals",
+      "Пьеса не открылась": "The play did not open",
+      "Пьеса от {date}": "Play of {date}",
+      "Пьеса труппы уже в «Моих пьесах»: «{title}»": "This company's play is already in “My plays”: “{title}”",
+      "Пьеса — «ИМЯ: реплика», «Имя (ремарка) — реплика» или «ИМЯ. Реплика», реплики отдельными абзацами. Сценарий в формате американки — Fountain, Final Draft (.fdx), PDF, Word (.docx) или .txt.": "Play: “NAME: line”, “Name (direction) — line” or “NAME. Line”, each line in its own paragraph. Screenplay in standard format: Fountain, Final Draft (.fdx), PDF, Word (.docx) or .txt.",
+      "Пьеса: имена ролей ПРОПИСНЫМИ БУКВАМИ с двоеточием, реплики разделены пустой строкой. Сценарий: формат американки (имя персонажа ПРОПИСНЫМИ отдельной строкой, реплика под ним).": "Play: character names in CAPITALS followed by a colon, lines separated by a blank line. Screenplay: standard format (character name in CAPITALS on its own line, dialogue below it).",
+      "Размер текста": "Text size",
+      "Разобрать текст": "Parse text",
+      "Роль — {title}": "Role — {title}",
+      "Свои реплики": "My lines",
+      "Скопировать": "Copy",
+      "Смотреть весь текст без роли": "View the full text without a role",
+      "Совместная работа не настроена": "Collaboration is not set up",
+      "Создаю таблицу на вашем Диске…": "Creating a spreadsheet in your Drive…",
+      "Сохраните файл как .docx, PDF, .fdx (Final Draft) или .fountain и загрузите ещё раз.": "Save the file as .docx, PDF, .fdx (Final Draft) or .fountain and upload it again.",
+      "Сохранить": "Save",
+      "Ссылка для труппы": "Company link",
+      "Ссылка скопирована": "Link copied",
+      "Сцена {n}": "Scene {n}",
+      "Сценарий": "Screenplay",
+      "Сценарий распознан: {a}, {b}": "Screenplay recognized: {a}, {b}",
+      "Таблица труппы не открыта для всех по ссылке. Если у вас есть к ней доступ, войдите через Google. Если нет — попросите автора ссылки открыть доступ «Все, у кого есть ссылка».": "The company spreadsheet is not shared with anyone who has the link. If you have access to it, sign in with Google. If not, ask whoever sent the link to set access to “Anyone with the link”.",
+      "Текст «{title}» и ваши личные комментарии останутся на этом устройстве. Общие комментарии останутся в таблице труппы — вернуться можно по ссылке-приглашению.": "The text of “{title}” and your private comments will stay on this device. Shared comments stay in the company spreadsheet — you can come back via the invitation link.",
+      "Текст пьесы сохранится в таблицу на вашем Google Диске. Вы получите ссылку для труппы: по ней все увидят текст и общие комментарии и смогут добавлять свои.": "The script will be saved to a spreadsheet in your Google Drive. You'll get a link for your company: everyone with it will see the text and shared comments and can add their own.",
+      "Только мне": "Only me",
+      "Только текст сцены": "Only this scene's text",
+      "Труппа «{title}»": "Company “{title}”",
+      "Удалить": "Delete",
+      "Удалить без выгрузки": "Delete without exporting",
+      "Удалить пьесу?": "Delete the play?",
+      "Условия использования": "Terms of Service",
+      "Файл .fdx повреждён.": "The .fdx file is damaged.",
+      "Файл повреждён или это не .docx.": "The file is damaged or is not a .docx.",
+      "Читаю файл…": "Reading the file…",
+      "Что репетируем": "What we're rehearsing",
+      "Шаг 2 из 2": "Step 2 of 2",
+      "Эта пьеса не найдена в памяти браузера": "This play was not found in browser storage",
+      "Это не документ Word (.docx).": "This is not a Word (.docx) document.",
+      "Этот браузер не умеет читать .docx. Обновите его или сохраните файл как PDF.": "This browser can't read .docx files. Update it or save the file as PDF.",
+      "Этот формат не открыть": "This format can't be opened",
+      "или вставьте текст": "or paste text",
+      "не отправлено {n}": "{n} unsent",
+      "не указано": "not set",
+      "политикой конфиденциальности": "Privacy Policy",
+      "пьеса": "play",
+      "роли": "your lines",
+      "роль": "role",
+      "роль {role}": "role {role}",
+      "сценарий": "screenplay",
+      "текст": "text",
+      "труппа": "company",
+      "условиями использования": "Terms of Service",
+      "— все реплики открыты —": "— all lines revealed —",
+      "— конец текста —": "— end of text —",
+      "По репликам": "Line by line",
+      "Подсказка": "Hint",
+      "Первое слово": "First word",
+      "Язык": "Language",
+      "Заучивание роли": "Learn your lines"
+      },
+    es: {
+      " (с комментариями)": " (con comentarios)",
+      " Ваших комментариев здесь: {n} — выгрузить текст с ними перед удалением?": " Tienes {n} comentarios aquí: ¿exportar el texto con ellos antes de eliminar?",
+      " Не отправлено изменений: {n} — они пропадут.": " Cambios sin enviar: {n}; se perderán.",
+      " Таблица труппы на Google Диске останется — вернуться можно по ссылке-приглашению.": " La hoja de la compañía en Google Drive se conservará: puedes volver con el enlace de invitación.",
+      ", общие комментарии труппы": ", comentarios compartidos de la compañía",
+      ", роль {role}": ", papel {role}",
+      ". Комментариев: {n}": ". Comentarios: {n}",
+      "Google попросит подтвердить, что приложению можно работать с таблицей труппы. В открывшемся окне нажмите на таблицу труппы и затем «Выбрать». Это нужно сделать один раз.": "Google te pedirá confirmar que la aplicación puede trabajar con la hoja de la compañía. En la ventana que se abre, pulsa la hoja de la compañía y después «Seleccionar». Solo hay que hacerlo una vez.",
+      "Google попросит подтвердить, что приложению можно работать с таблицей труппы. В открывшемся окне нажмите на таблицу, в названии которой есть «{title}», и затем «Выбрать». Это нужно сделать один раз.": "Google te pedirá confirmar que la aplicación puede trabajar con la hoja de la compañía. En la ventana que se abre, pulsa la hoja cuyo nombre contiene «{title}» y después «Seleccionar». Solo hay que hacerlo una vez.",
+      "«{title}» будет удалена с этого устройства вместе с ролью и прогрессом.": "«{title}» se eliminará de este dispositivo junto con tu papel y tu progreso.",
+      "Акт {n}": "Acto {n}",
+      "Без имени": "Sin nombre",
+      "Без названия": "Sin título",
+      "В PDF нет текста — похоже, это скан. Нужен PDF, сохранённый из программы, а не отсканированный.": "El PDF no tiene texto: parece un escaneo. Usa un PDF guardado desde un programa, no escaneado.",
+      "В таблице труппы нет текста пьесы.": "La hoja de la compañía no contiene el texto de la obra.",
+      "В файле .fdx нет текста сценария.": "El archivo .fdx no contiene texto de guion.",
+      "В этой копии приложения не указаны ключи Google.": "En esta copia de la aplicación no se han indicado las claves de Google.",
+      "В этой копии приложения не указаны ключи Google. Проверьте, что ссылка открыта в том же приложении, где создана труппа.": "En esta copia de la aplicación no se han indicado las claves de Google. Comprueba que has abierto el enlace en la misma aplicación donde se creó la compañía.",
+      "В этой части текста нет реплик": "No hay réplicas en esta parte del texto",
+      "Ваше имя": "Tu nombre",
+      "Вернуться к пьесе": "Volver a la obra",
+      "Весь текст": "Texto completo",
+      "Видят все": "Todos",
+      "Войдите через Google, чтобы отправить комментарии труппе": "Inicia sesión con Google para enviar comentarios a la compañía",
+      "Войти через Google": "Entrar con Google",
+      "Войти через Google и создать": "Entrar con Google y crear",
+      "Все пьесы": "Todas las obras",
+      "Все реплики открыты · выберите «{mode}» ещё раз, чтобы скрыть": "Todas las réplicas visibles · elige «{mode}» de nuevo para ocultarlas",
+      "Вход через Google не выполнен": "No se ha completado el inicio de sesión con Google",
+      "Входя через Google, вы соглашаетесь с {a} и {b}.": "Al iniciar sesión con Google, aceptas {a} y {b}.",
+      "Входя через Google, вы соглашаетесь с {a}.": "Al iniciar sesión con Google, aceptas {a}.",
+      "Вы": "Tú",
+      "Выберите таблицу труппы": "Selecciona la hoja de la compañía",
+      "Выбрана другая таблица — нужна таблица труппы": "Has elegido otra hoja: elige la hoja de la compañía",
+      "Выбрать файл": "Elegir archivo",
+      "Выгрузить и удалить": "Exportar y eliminar",
+      "Выгрузить с комментариями": "Exportar con comentarios",
+      "Выгрузить текст с комментариями": "Exportar texto con comentarios",
+      "Выйти": "Salir",
+      "Выйти из труппы": "Salir de la compañía",
+      "Выйти из труппы?": "¿Salir de la compañía?",
+      "Готово": "Listo",
+      "Готово · выберите «{mode}» ещё раз, чтобы начать сначала": "Listo · elige «{mode}» de nuevo para empezar otra vez",
+      "Действия с пьесой": "Acciones de la obra",
+      "Добавить пьесу": "Añadir obra",
+      "Долгое нажатие на слово — комментарий к этому месту. «Видят все» — для всей труппы, «Только мне» — хранится только на этом устройстве.": "Mantén pulsada una palabra para comentar ese punto. «Todos» es para toda la compañía; «Solo yo» se guarda solo en este dispositivo.",
+      "Долгое нажатие на слово — комментарий к этому месту. Нажатие на комментарий — изменить или удалить.": "Mantén pulsada una palabra para comentar ese punto. Toca un comentario para editarlo o eliminarlo.",
+      "Закрыть": "Cerrar",
+      "Заучивание": "Aprende",
+      "ИВАН:\nТы сегодня приходил?\n\nМАРИЯ:\nДа, около шести.": "JUAN:\n¿Has venido hoy?\n\nMARÍA:\nSí, sobre las seis.",
+      "Имя сохранено. Новые комментарии будут подписаны «{name}»": "Nombre guardado. Los nuevos comentarios irán firmados como «{name}»",
+      "Имя увидят другие рядом с вашими комментариями.": "Los demás verán este nombre junto a tus comentarios.",
+      "Как вас зовут?": "¿Cómo te llamas?",
+      "Как подписывать ваши комментарии": "Cómo firmar tus comentarios",
+      "Какую роль учим?": "¿Qué papel vas a aprender?",
+      "Комментарии труппы обновлены": "Comentarios de la compañía actualizados",
+      "Комментарий": "Comentario",
+      "Комментарий к этому месту": "Comentario sobre este punto",
+      "Комментарий сохранён на устройстве. Чтобы его увидела труппа, нажмите ☁ и войдите через Google": "Comentario guardado en el dispositivo. Para que lo vea la compañía, pulsa ☁ e inicia sesión con Google",
+      "Конфиденциальность": "Privacidad",
+      "Мои пьесы": "Mis obras",
+      "Мои пьесы ({n})": "Mis obras ({n})",
+      "Моя пьеса": "Mi obra",
+      "Моё имя: {name}": "Mi nombre: {name}",
+      "Нажмите на скрытую реплику, чтобы открыть её": "Toca una réplica oculta para mostrarla",
+      "Нажмите на текст, чтобы открыть следующую реплику": "Toca el texto para mostrar la siguiente réplica",
+      "Название": "Título",
+      "Название пьесы": "Título de la obra",
+      "Например, Анна": "Por ejemplo, Ana",
+      "Например, Чайка": "Por ejemplo, La gaviota",
+      "Настройки": "Ajustes",
+      "Не отправлено: {n}": "Sin enviar: {n}",
+      "Не переименовывайте листы и не меняйте порядок колонок: приложение читает их по названиям": "No cambies el nombre de las hojas ni el orden de las columnas: la aplicación las lee por su nombre",
+      "Не получилось открыть доступ к таблице автоматически (так бывает в рабочих аккаунтах). Откройте таблицу через настройки приложения → «Открыть таблицу труппы» → «Настройки доступа» и выберите «Все, у кого есть ссылка» — «Редактор».": "No se pudo compartir la hoja automáticamente (pasa con cuentas de trabajo). Ábrela desde los ajustes de la aplicación → «Abrir la hoja de la compañía» → «Compartir» y, en Acceso general, elige «Cualquier persona con el enlace» — «Editor».",
+      "Не удалось загрузить модуль чтения PDF. Проверьте интернет.": "No se pudo cargar el lector de PDF. Comprueba la conexión a internet.",
+      "Не удалось найти реплики": "No se encontraron réplicas",
+      "Не удалось прочитать файл": "No se pudo leer el archivo",
+      "Не удалось создать таблицу": "No se pudo crear la hoja",
+      "Нет связи с таблицей труппы — нажмите, чтобы повторить": "Sin conexión con la hoja de la compañía: pulsa para reintentar",
+      "Новая": "Nueva",
+      "Новый комментарий": "Nuevo comentario",
+      "Ночной режим": "Modo noche",
+      "Обновляю комментарии труппы": "Actualizando comentarios de la compañía",
+      "Обновляю комментарии…": "Actualizando comentarios…",
+      "Оглавление": "Índice",
+      "Окно выбора ещё загружается — попробуйте ещё раз": "El selector de archivos aún se está cargando; inténtalo de nuevo",
+      "Открываю пьесу…": "Abriendo la obra…",
+      "Открыть": "Abrir",
+      "Открыть таблицу труппы": "Abrir la hoja de la compañía",
+      "Отмена": "Cancelar",
+      "Отправьте ссылку в чат труппы. По ней откроется «{title}» со всеми общими комментариями. Читать можно сразу, а чтобы писать комментарии для всех, актёр один раз входит через Google.": "Envía el enlace al chat de la compañía. Abrirá «{title}» con todos los comentarios compartidos. Se puede leer al instante; para escribir comentarios para todos, cada actor inicia sesión con Google una vez.",
+      "Ошибка {n}": "Error {n}",
+      "Память браузера заполнена. Удалите ненужные пьесы в «Мои пьесы».": "El almacenamiento del navegador está lleno. Elimina las obras que no necesites en «Mis obras».",
+      "Переименовать": "Renombrar",
+      "Поделиться": "Compartir",
+      "Подключаюсь к Google — нажмите ещё раз через пару секунд": "Conectando con Google: vuelve a pulsar en un par de segundos",
+      "Показать/скрыть сцены": "Mostrar/ocultar escenas",
+      "Понятно": "Entendido",
+      "Попробуйте выбрать его ещё раз.": "Prueba a seleccionarlo de nuevo.",
+      "Последний шаг": "Último paso",
+      "Пригласить труппу": "Invitar a la compañía",
+      "Пригласить труппу — общий текст и комментарии": "Invitar a la compañía: texto y comentarios compartidos",
+      "Пробую связаться с таблицей ещё раз…": "Intentando conectar con la hoja de nuevo…",
+      "Проверьте интернет и попробуйте открыть ссылку ещё раз.": "Comprueba la conexión a internet e intenta abrir el enlace de nuevo.",
+      "Прогонка · off-book": "Pasada · sin libreto",
+      "Продолжить": "Continuar",
+      "Пьеса": "Obra",
+      "Пьеса «{title}» для репетиций": "«{title}» para ensayar",
+      "Пьеса не открылась": "No se pudo abrir la obra",
+      "Пьеса от {date}": "Obra del {date}",
+      "Пьеса труппы уже в «Моих пьесах»: «{title}»": "La obra de la compañía ya está en «Mis obras»: «{title}»",
+      "Пьеса — «ИМЯ: реплика», «Имя (ремарка) — реплика» или «ИМЯ. Реплика», реплики отдельными абзацами. Сценарий в формате американки — Fountain, Final Draft (.fdx), PDF, Word (.docx) или .txt.": "Obra: «NOMBRE: réplica», «Nombre (acotación) — réplica» o «NOMBRE. Réplica», cada réplica en su propio párrafo. Guion en formato estándar: Fountain, Final Draft (.fdx), PDF, Word (.docx) o .txt.",
+      "Пьеса: имена ролей ПРОПИСНЫМИ БУКВАМИ с двоеточием, реплики разделены пустой строкой. Сценарий: формат американки (имя персонажа ПРОПИСНЫМИ отдельной строкой, реплика под ним).": "Obra: nombres de personajes en MAYÚSCULAS seguidos de dos puntos, réplicas separadas por una línea en blanco. Guion: formato estándar (nombre del personaje en MAYÚSCULAS en su propia línea y el diálogo debajo).",
+      "Размер текста": "Tamaño del texto",
+      "Разобрать текст": "Procesar texto",
+      "Роль — {title}": "Papel — {title}",
+      "Свои реплики": "Mis réplicas",
+      "Скопировать": "Copiar",
+      "Смотреть весь текст без роли": "Ver el texto completo sin papel",
+      "Совместная работа не настроена": "La colaboración no está configurada",
+      "Создаю таблицу на вашем Диске…": "Creando una hoja en tu Drive…",
+      "Сохраните файл как .docx, PDF, .fdx (Final Draft) или .fountain и загрузите ещё раз.": "Guarda el archivo como .docx, PDF, .fdx (Final Draft) o .fountain y vuelve a cargarlo.",
+      "Сохранить": "Guardar",
+      "Ссылка для труппы": "Enlace para la compañía",
+      "Ссылка скопирована": "Enlace copiado",
+      "Сцена {n}": "Escena {n}",
+      "Сценарий": "Guion",
+      "Сценарий распознан: {a}, {b}": "Guion reconocido: {a}, {b}",
+      "Таблица труппы не открыта для всех по ссылке. Если у вас есть к ней доступ, войдите через Google. Если нет — попросите автора ссылки открыть доступ «Все, у кого есть ссылка».": "La hoja de la compañía no está compartida con cualquiera que tenga el enlace. Si tienes acceso, inicia sesión con Google. Si no, pide a quien te envió el enlace que active «Cualquier persona con el enlace».",
+      "Текст «{title}» и ваши личные комментарии останутся на этом устройстве. Общие комментарии останутся в таблице труппы — вернуться можно по ссылке-приглашению.": "El texto de «{title}» y tus comentarios privados se quedarán en este dispositivo. Los comentarios compartidos se quedan en la hoja de la compañía: puedes volver con el enlace de invitación.",
+      "Текст пьесы сохранится в таблицу на вашем Google Диске. Вы получите ссылку для труппы: по ней все увидят текст и общие комментарии и смогут добавлять свои.": "El texto se guardará en una hoja de cálculo de tu Google Drive. Recibirás un enlace para la compañía: con él todos verán el texto y los comentarios compartidos y podrán añadir los suyos.",
+      "Только мне": "Solo yo",
+      "Только текст сцены": "Solo el texto de la escena",
+      "Труппа «{title}»": "Compañía «{title}»",
+      "Удалить": "Eliminar",
+      "Удалить без выгрузки": "Eliminar sin exportar",
+      "Удалить пьесу?": "¿Eliminar la obra?",
+      "Условия использования": "Condiciones de uso",
+      "Файл .fdx повреждён.": "El archivo .fdx está dañado.",
+      "Файл повреждён или это не .docx.": "El archivo está dañado o no es un .docx.",
+      "Читаю файл…": "Leyendo el archivo…",
+      "Что репетируем": "Qué ensayamos",
+      "Шаг 2 из 2": "Paso 2 de 2",
+      "Эта пьеса не найдена в памяти браузера": "Esta obra no está en el almacenamiento del navegador",
+      "Это не документ Word (.docx).": "No es un documento de Word (.docx).",
+      "Этот браузер не умеет читать .docx. Обновите его или сохраните файл как PDF.": "Este navegador no puede leer archivos .docx. Actualízalo o guarda el archivo como PDF.",
+      "Этот формат не открыть": "No se puede abrir este formato",
+      "или вставьте текст": "o pega el texto",
+      "не отправлено {n}": "{n} sin enviar",
+      "не указано": "sin indicar",
+      "политикой конфиденциальности": "la política de privacidad",
+      "пьеса": "obra",
+      "роли": "tu papel",
+      "роль": "papel",
+      "роль {role}": "papel {role}",
+      "сценарий": "guion",
+      "текст": "texto",
+      "труппа": "compañía",
+      "условиями использования": "las condiciones de uso",
+      "— все реплики открыты —": "— todas las réplicas visibles —",
+      "— конец текста —": "— fin del texto —",
+      "По репликам": "Réplica a réplica",
+      "Подсказка": "Pista",
+      "Первое слово": "Primera palabra",
+      "Язык": "Idioma",
+      "Заучивание роли": "Aprende tu papel"
+      }
+  };
+  var PLURALS = {
+    'реплика':  {ru: ['реплика', 'реплики', 'реплик'], en: ['line', 'lines'], es: ['réplica', 'réplicas']},
+    'сцена':    {ru: ['сцена', 'сцены', 'сцен'], en: ['scene', 'scenes'], es: ['escena', 'escenas']},
+    'персонаж': {ru: ['персонаж', 'персонажа', 'персонажей'], en: ['character', 'characters'], es: ['personaje', 'personajes']}
+  };
+  var HEAD_WORDS = {act: {ru: 'АКТ', en: 'ACT', es: 'ACTO'}, scene: {ru: 'СЦЕНА', en: 'SCENE', es: 'ESCENA'}};
+  var RX_ANN_SUFFIX = / \((?:с комментариями|with comments|con comentarios)\)$/;
+
+  function isLang(v){ return LANGS.some(function(l){ return l.id === v; }); }
+  function guessLang(){
+    var list = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || '']);
+    for(var i = 0; i < list.length; i++){
+      var c = String(list[i] || '').slice(0, 2).toLowerCase();
+      if(c === 'ru' || c === 'uk' || c === 'be' || c === 'kk') return 'ru';
+      if(c === 'es' || c === 'ca' || c === 'gl' || c === 'eu') return 'es';
+      if(c === 'en') return 'en';
+    }
+    return 'en';
+  }
+  var LANG = null, langChosen = false;
+  (function(){
+    try{ var v = localStorage.getItem(LANG_KEY); if(isLang(v)){ LANG = v; langChosen = true; } }catch(e){}
+    if(langChosen) return;
+    // у тех, кто уже пользовался приложением до появления языков, остаётся русский без вопроса
+    var had = false;
+    try{
+      had = !!localStorage.getItem('role-memorizer-library') ||
+        !!(JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {}).scriptText;
+    }catch(e){}
+    if(had){ LANG = 'ru'; langChosen = true; try{ localStorage.setItem(LANG_KEY, 'ru'); }catch(e){} }
+    else LANG = guessLang();
+  })();
+
+  function t(key, params){
+    var d = LANG !== 'ru' && I18N[LANG];
+    var str = (d && d[key] != null) ? d[key] : key;
+    if(params) str = str.replace(/\{(\w+)\}/g, function(m, k){ return params[k] != null ? String(params[k]) : m; });
+    return str;
+  }
+  function plural(n, word){
+    var f = PLURALS[word][LANG] || PLURALS[word].ru;
+    return n + ' ' + (LANG === 'ru' ? pluralRu(n, f) : (n === 1 ? f[0] : f[1]));
+  }
+  function headWord(kind){ return HEAD_WORDS[kind][LANG] || HEAD_WORDS[kind].ru; }
+  function LOCALE(){ return {ru: 'ru-RU', en: 'en-GB', es: 'es-ES'}[LANG] || 'ru-RU'; }
+  function applyLangDoc(){
+    document.documentElement.lang = LANG;
+    document.title = t('Заучивание роли');
+  }
+  function setLang(id){
+    if(!isLang(id)) return;
+    LANG = id;
+    langChosen = true;
+    try{ localStorage.setItem(LANG_KEY, id); }catch(e){}
+    applyLangDoc();
+  }
+  applyLangDoc();
+
+  // Строка под кнопкой входа через Google
+  // Политики на трёх языках в одном файле: ведём на часть на языке интерфейса
+  function legalUrl(u){ return u + (LANG === 'ru' || u.indexOf('#') >= 0 ? '' : '#' + LANG); }
+  function legalConsentHtml(){
+    var a = [];
+    if(LEGAL.PRIVACY_URL) a.push('<a href="'+escAttr(legalUrl(LEGAL.PRIVACY_URL))+'" target="_blank" rel="noopener">'+t('политикой конфиденциальности')+'</a>');
+    if(LEGAL.TERMS_URL) a.push('<a href="'+escAttr(legalUrl(LEGAL.TERMS_URL))+'" target="_blank" rel="noopener">'+t('условиями использования')+'</a>');
+    if(!a.length) return '';
+    return '<div class="legal-inline">' + (a.length === 2
+      ? t('Входя через Google, вы соглашаетесь с {a} и {b}.', {a: a[0], b: a[1]})
+      : t('Входя через Google, вы соглашаетесь с {a}.', {a: a[0]})) + '</div>';
+  }
+
+  function legalLinksHtml(cls){
+    var a = [];
+    if(LEGAL.PRIVACY_URL) a.push('<a href="'+escAttr(legalUrl(LEGAL.PRIVACY_URL))+'" target="_blank" rel="noopener">'+t('Конфиденциальность')+'</a>');
+    if(LEGAL.TERMS_URL) a.push('<a href="'+escAttr(legalUrl(LEGAL.TERMS_URL))+'" target="_blank" rel="noopener">'+t('Условия использования')+'</a>');
+    return a.length ? '<div class="'+(cls || 'legal-links')+'">'+a.join('<span aria-hidden="true">·</span>')+'</div>' : '';
+  }
+
   var state = {
     screen: 'upload',      // upload | role | toc | read
     scriptText: '',
@@ -306,8 +754,8 @@
     var curActIdx = -1;
     var curSceneIdx = -1;
 
-    var ACT_RE = /^(?:АКТ|ACT)\s+([^\s.:\-–—()]+)\.?\s*(?:[-–—:]\s*)?([^(\n]*)/i;
-    var SCENE_RE = /^(?:СЦЕНА|SCENE)\s+([^\s.:\-–—()]+)\.?\s*(?:[-–—:]\s*)?([^(\n]*)/i;
+    var ACT_RE = /^(?:АКТ|ACTO|ACT)\s+([^\s.:\-–—()]+)\.?\s*(?:[-–—:]\s*)?([^(\n]*)/i;
+    var SCENE_RE = /^(?:СЦЕНА|ESCENA|SCENE)\s+([^\s.:\-–—()]+)\.?\s*(?:[-–—:]\s*)?([^(\n]*)/i;
 
     blocks.forEach(function(b){
       var block = b.text;
@@ -403,13 +851,13 @@
     var sel = state.selection || {type:'all'};
     if(sel.type === 'act'){
       var a = state.sections.acts.filter(function(x){return x.entryIdx===sel.entryIdx;})[0];
-      if(a) return 'Акт ' + a.number + (a.title ? ': ' + a.title : '');
+      if(a) return t('Акт {n}', {n: a.number}) + (a.title ? ': ' + a.title : '');
     }
     if(sel.type === 'scene'){
       var s = state.sections.scenes.filter(function(x){return x.entryIdx===sel.entryIdx;})[0];
-      if(s) return 'Сцена ' + s.number + (s.title ? ': ' + s.title : '');
+      if(s) return t('Сцена {n}', {n: s.number}) + (s.title ? ': ' + s.title : '');
     }
-    return 'Весь текст';
+    return t('Весь текст');
   }
 
   // ---------------- Masks ----------------
@@ -513,7 +961,7 @@
     var out = '', pos = 0;
     (comments || []).slice().sort(cmpComments).forEach(function(c){
       var o = Math.max(pos, Math.min(src.length, c.off));
-      out += src.slice(pos, o) + ' */ ' + (c.scope === 'shared' ? (c.author || 'Без имени') + ': ' : '') + c.text + ' /*';
+      out += src.slice(pos, o) + ' */ ' + (c.scope === 'shared' ? (c.author || t('Без имени')) + ': ' : '') + c.text + ' /*';
       pos = o;
     });
     return out + src.slice(pos);
@@ -532,9 +980,9 @@
   }
 
   function exportFileName(title){
-    var base = (title || state.title || 'текст').replace(/\.[a-z0-9]{2,8}$/i, '').replace(/ \(с комментариями\)$/, '')
-      .replace(/[\\/:*?"<>|]+/g, ' ').trim() || 'текст';
-    return base + ' (с комментариями).txt';
+    var base = (title || state.title || t('текст')).replace(/\.[a-z0-9]{2,8}$/i, '').replace(RX_ANN_SUFFIX, '')
+      .replace(/[\\/:*?"<>|]+/g, ' ').trim() || t('текст');
+    return base + t(' (с комментариями)') + '.txt';
   }
 
   // play — сохранённая пьеса из библиотеки; без аргумента выгружается текущая
@@ -631,7 +1079,7 @@
     if(c.scope === 'private') cls += ' private';
     else if(c.scope === 'shared'){
       cls += ' shared' + (c.pending ? ' pending' : '');
-      var who = c.authorId === user.id ? 'Вы' : (c.author || 'Без имени');
+      var who = c.authorId === user.id ? t('Вы') : (c.author || t('Без имени'));
       inner = '<b class="cmt-a" style="color:'+authorColor(c)+';">'+escHtml(who)+':</b> ' + inner;
     }
     return '<span class="'+cls+'" data-cid="'+escAttr(String(c.id))+'">'+inner+'</span>';
@@ -707,18 +1155,18 @@
     // Чужой общий комментарий: только просмотр (создатель труппы может удалить)
     if(existing && existing.scope === 'shared' && existing.authorId !== user.id){
       var vb = [];
-      if(tr && tr.isOwner) vb.push({label:'Удалить', cls:'danger', onClick: function(){ closeSheet(); commitComment(off, '', existing, 'shared'); }});
-      vb.push({label:'Закрыть', onClick: closeSheet});
-      openSheet({title:'Комментарий', onClose: o.onClose, buttons: vb, bodyHtml: ctxHtml +
-        '<div class="cmt-view"><b style="color:'+authorColor(existing)+';">'+escHtml(existing.author || 'Без имени') +
+      if(tr && tr.isOwner) vb.push({label: t('Удалить'), cls:'danger', onClick: function(){ closeSheet(); commitComment(off, '', existing, 'shared'); }});
+      vb.push({label: t('Закрыть'), onClick: closeSheet});
+      openSheet({title: t('Комментарий'), onClose: o.onClose, buttons: vb, bodyHtml: ctxHtml +
+        '<div class="cmt-view"><b style="color:'+authorColor(existing)+';">'+escHtml(existing.author || t('Без имени')) +
         (existing.role ? ' ('+escHtml(existing.role)+')' : '')+'</b>'+escHtml(existing.text)+'</div>'});
       return;
     }
 
     var scope = existing ? (existing.scope || 'local') : (tr ? prefScope() : 'local');
     var body = ctxHtml +
-      (tr ? '<div class="seg" id="scopeSeg"><button type="button" data-s="shared">Видят все</button><button type="button" data-s="private">Только мне</button></div>' : '') +
-      '<textarea class="sheet-input" id="cmtInput" rows="4" placeholder="Комментарий к этому месту">'+escHtml(existing ? existing.text : '')+'</textarea>';
+      (tr ? '<div class="seg" id="scopeSeg"><button type="button" data-s="shared">'+t('Видят все')+'</button><button type="button" data-s="private">'+t('Только мне')+'</button></div>' : '') +
+      '<textarea class="sheet-input" id="cmtInput" rows="4" placeholder="'+escAttr(t('Комментарий к этому месту'))+'">'+escHtml(existing ? existing.text : '')+'</textarea>';
     function save(){
       var v = document.getElementById('cmtInput').value;
       if(tr && !existing) savePrefScope(scope);
@@ -726,10 +1174,10 @@
       commitComment(off, v, existing, scope);
     }
     var buttons = [];
-    if(existing) buttons.push({label:'Удалить', cls:'danger', onClick: function(){ closeSheet(); commitComment(off, '', existing, existing.scope); }});
-    buttons.push({label:'Отмена', cls:'ghost', onClick: closeSheet});
-    buttons.push({label:'Сохранить', onClick: save});
-    var w = openSheet({title: existing ? 'Комментарий' : 'Новый комментарий', bodyHtml: body, buttons: buttons, onClose: o.onClose});
+    if(existing) buttons.push({label: t('Удалить'), cls:'danger', onClick: function(){ closeSheet(); commitComment(off, '', existing, existing.scope); }});
+    buttons.push({label: t('Отмена'), cls:'ghost', onClick: closeSheet});
+    buttons.push({label: t('Сохранить'), onClick: save});
+    var w = openSheet({title: existing ? t('Комментарий') : t('Новый комментарий'), bodyHtml: body, buttons: buttons, onClose: o.onClose});
     var seg = w.querySelector('#scopeSeg');
     if(seg){
       var paint = function(){
@@ -847,7 +1295,7 @@
       var el = document.createElement('script');
       el.src = src; el.async = true;
       el.onload = function(){ res(); };
-      el.onerror = function(){ delete scriptPromises[src]; rej(new Error('Не загрузилось: ' + src)); };
+      el.onerror = function(){ delete scriptPromises[src]; var e = new Error('load failed: ' + src); e.code = 'load'; rej(e); };
       document.head.appendChild(el);
     });
     return scriptPromises[src];
@@ -890,7 +1338,7 @@
   // Вход через Google. Вызывать прямо из обработчика нажатия — иначе браузер заблокирует окно входа.
   function signIn(cb){
     if(tokenValid()){ cb(null); return; }
-    if(!tokenClient){ preloadGoogle(); toast('Подключаюсь к Google — нажмите ещё раз через пару секунд'); return; }
+    if(!tokenClient){ preloadGoogle(); toast(t('Подключаюсь к Google — нажмите ещё раз через пару секунд')); return; }
     tokenCb = cb;
     tokenClient.requestAccessToken({prompt: ''});
   }
@@ -898,19 +1346,21 @@
   // Однократное подтверждение доступа к таблице труппы (особенность доступа drive.file)
   function grantAccess(id, title, cb){
     openSheet({
-      title: 'Последний шаг',
-      bodyHtml: '<div class="sheet-text">Google попросит подтвердить, что приложению можно работать с таблицей труппы. ' +
-        'В открывшемся окне нажмите на таблицу '+(title ? '«Роль — '+escHtml(title)+'»' : 'труппы')+' и затем «Выбрать». Это нужно сделать один раз.</div>',
+      title: t('Последний шаг'),
+      bodyHtml: '<div class="sheet-text">' + (title
+        ? t('Google попросит подтвердить, что приложению можно работать с таблицей труппы. В открывшемся окне нажмите на таблицу, в названии которой есть «{title}», и затем «Выбрать». Это нужно сделать один раз.', {title: escHtml(title)})
+        : t('Google попросит подтвердить, что приложению можно работать с таблицей труппы. В открывшемся окне нажмите на таблицу труппы и затем «Выбрать». Это нужно сделать один раз.')) + '</div>' +
+        legalConsentHtml(),
       buttons: [
-        {label: 'Отмена', cls: 'ghost', onClick: function(){ closeSheet(); cb({error: 'cancel'}); }},
-        {label: 'Продолжить', onClick: function(){ closeSheet(); openPicker(id, cb); }}
+        {label: t('Отмена'), cls: 'ghost', onClick: function(){ closeSheet(); cb({error: 'cancel'}); }},
+        {label: t('Продолжить'), onClick: function(){ closeSheet(); openPicker(id, cb); }}
       ]
     });
   }
 
   function openPicker(id, cb){
     if(!pickerLoaded || !window.google || !google.picker || !tokenValid()){
-      preloadGoogle(); toast('Окно выбора ещё загружается — попробуйте ещё раз'); cb({error: 'picker'}); return;
+      preloadGoogle(); toast(t('Окно выбора ещё загружается — попробуйте ещё раз')); cb({error: 'picker'}); return;
     }
     var P = google.picker;
     var view = new P.DocsView(P.ViewId.SPREADSHEETS);
@@ -920,14 +1370,14 @@
       .setOAuthToken(token.v)
       .setDeveloperKey(GOOGLE.API_KEY)
       .setAppId(GOOGLE.APP_ID)
-      .setLocale('ru')
-      .setTitle('Выберите таблицу труппы')
+      .setLocale(LANG)
+      .setTitle(t('Выберите таблицу труппы'))
       .setCallback(function(data){
         var action = data[P.Response.ACTION];
         if(action === P.Action.PICKED){
           var docs = data[P.Response.DOCUMENTS] || [];
           var ok = docs.some(function(d){ return d[P.Document.ID] === id; });
-          if(!ok) toast('Выбрана другая таблица — нужна таблица труппы');
+          if(!ok) toast(t('Выбрана другая таблица — нужна таблица труппы'));
           cb(ok ? null : {error: 'wrong_file'});
         } else if(action === P.Action.CANCEL){
           cb({error: 'cancel'});
@@ -950,7 +1400,7 @@
           var j = null;
           try{ j = t ? JSON.parse(t) : {}; }catch(e){}
           if(!r.ok){
-            var err = new Error((j && j.error && j.error.message) || ('Ошибка ' + r.status));
+            var err = new Error((j && j.error && j.error.message) || t('Ошибка {n}', {n: r.status}));
             err.status = r.status;
             throw err;
           }
@@ -975,7 +1425,7 @@
     for(var i = 0; i < text.length; i += CHUNK) chunks.push(['|' + text.slice(i, i + CHUNK)]);
     var id;
     api(SHEETS_API, {method: 'POST', auth: 'token', body: {
-      properties: {title: 'Роль — ' + title, locale: 'ru_RU'},
+      properties: {title: t('Роль — {title}', {title: title}), locale: {ru: 'ru_RU', en: 'en_US', es: 'es_ES'}[LANG]},
       sheets: [
         {properties: {title: SHEET_CMT, gridProperties: {frozenRowCount: 1}}},
         {properties: {title: SHEET_PLAY}},
@@ -994,7 +1444,7 @@
             ['Создано', new Date().toISOString()],
             ['Формат', '1'],
             ['Приложение', appBaseUrl()],
-            ['Важно', 'Не переименовывайте листы и не меняйте порядок колонок: приложение читает их по названиям']
+            ['Важно', t('Не переименовывайте листы и не меняйте порядок колонок: приложение читает их по названиям')]
           ]}
         ]
       }});
@@ -1015,43 +1465,44 @@
         var c = String(r[0] == null ? '' : r[0]);
         return c.charAt(0) === '|' ? c.slice(1) : c;
       }).join('');
-      return {title: info['Название'] || 'Пьеса', kind: info['Тип'] === 'сценарий' ? 'screenplay' : 'play', text: normalizeText(text)};
+      return {title: info['Название'] || t('Пьеса'), kind: info['Тип'] === 'сценарий' ? 'screenplay' : 'play', text: normalizeText(text)};
     });
   }
 
   // --- сценарий инициатора ---
   function startCreateTroupe(){
-    if(!cloudReady()){ infoSheet('Совместная работа не настроена', 'В этой копии приложения не указаны ключи Google.'); return; }
+    if(!cloudReady()){ infoSheet(t('Совместная работа не настроена'), t('В этой копии приложения не указаны ключи Google.')); return; }
     preloadGoogle();
     var def = state.title || '';
     var w = openSheet({
-      title: 'Пригласить труппу',
-      bodyHtml: '<div class="sheet-text">Текст пьесы сохранится в таблицу на вашем Google Диске. Вы получите ссылку для труппы: по ней все увидят текст и общие комментарии и смогут добавлять свои.</div>' +
-        '<label class="sheet-label" for="trTitle">Название</label>' +
-        '<input class="sheet-field" id="trTitle" maxlength="80" value="'+escAttr(def)+'" placeholder="Например, Чайка">' +
-        '<label class="sheet-label" for="trName">Ваше имя</label>' +
-        '<input class="sheet-field" id="trName" maxlength="40" value="'+escAttr(user.name)+'" placeholder="Как подписывать ваши комментарии">',
+      title: t('Пригласить труппу'),
+      bodyHtml: '<div class="sheet-text">'+t('Текст пьесы сохранится в таблицу на вашем Google Диске. Вы получите ссылку для труппы: по ней все увидят текст и общие комментарии и смогут добавлять свои.')+'</div>' +
+        '<label class="sheet-label" for="trTitle">'+t('Название')+'</label>' +
+        '<input class="sheet-field" id="trTitle" maxlength="80" value="'+escAttr(def)+'" placeholder="'+escAttr(t('Например, Чайка'))+'">' +
+        '<label class="sheet-label" for="trName">'+t('Ваше имя')+'</label>' +
+        '<input class="sheet-field" id="trName" maxlength="40" value="'+escAttr(user.name)+'" placeholder="'+escAttr(t('Как подписывать ваши комментарии'))+'">' +
+        legalConsentHtml(),
       buttons: [
-        {label: 'Отмена', cls: 'ghost', onClick: closeSheet},
-        {label: 'Войти через Google и создать', onClick: function(){
+        {label: t('Отмена'), cls: 'ghost', onClick: closeSheet},
+        {label: t('Войти через Google и создать'), onClick: function(){
           var tEl = document.getElementById('trTitle'), nEl = document.getElementById('trName');
           var title = tEl.value.trim(), name = nEl.value.trim();
           if(!title){ tEl.focus(); return; }
           if(!name){ nEl.focus(); return; }
           user.name = name; saveUser();
           signIn(function(err){
-            if(err){ toast('Вход через Google не выполнен'); return; }
-            busySheet('Создаю таблицу на вашем Диске…');
+            if(err){ toast(t('Вход через Google не выполнен')); return; }
+            busySheet(t('Создаю таблицу на вашем Диске…'));
             createTroupe(title, function(e, id, shared){
               closeSheet();
-              if(e){ infoSheet('Не удалось создать таблицу', e.message); return; }
+              if(e){ infoSheet(t('Не удалось создать таблицу'), e.message); return; }
               state.troupe = {id: id, title: title, isOwner: true, granted: true};
               state.outbox = [];
               // уже написанные комментарии становятся личными — труппе они не видны
               state.comments.forEach(function(c){ if(c.scope !== 'shared') c.scope = 'private'; });
               persist(); saveAnnotatedFile(); render();
               showInvite(shared ? '' :
-                'Не получилось открыть доступ к таблице автоматически (так бывает в рабочих аккаунтах). Откройте таблицу через настройки приложения → «Открыть таблицу труппы» → «Настройки доступа» и выберите «Все, у кого есть ссылка» — «Редактор».');
+                t('Не получилось открыть доступ к таблице автоматически (так бывает в рабочих аккаунтах). Откройте таблицу через настройки приложения → «Открыть таблицу труппы» → «Настройки доступа» и выберите «Все, у кого есть ссылка» — «Редактор».'));
             });
           });
         }}
@@ -1065,16 +1516,15 @@
     var tr = state.troupe;
     if(!tr) return;
     var url = inviteUrl(tr.id);
-    var buttons = [{label: 'Готово', cls: 'ghost', onClick: closeSheet}];
-    buttons.push({label: 'Скопировать', cls: navigator.share ? 'ghost' : '', onClick: function(){ copyText(url); toast('Ссылка скопирована'); }});
-    if(navigator.share) buttons.push({label: 'Поделиться', onClick: function(){
-      navigator.share({title: tr.title, text: 'Пьеса «' + tr.title + '» для репетиций', url: url}).catch(function(){});
+    var buttons = [{label: t('Готово'), cls: 'ghost', onClick: closeSheet}];
+    buttons.push({label: t('Скопировать'), cls: navigator.share ? 'ghost' : '', onClick: function(){ copyText(url); toast(t('Ссылка скопирована')); }});
+    if(navigator.share) buttons.push({label: t('Поделиться'), onClick: function(){
+      navigator.share({title: tr.title, text: t('Пьеса «{title}» для репетиций', {title: tr.title}), url: url}).catch(function(){});
     }});
     var w = openSheet({
-      title: 'Ссылка для труппы',
+      title: t('Ссылка для труппы'),
       bodyHtml: (warn ? '<div class="sheet-text" style="color:#e8a33d;">' + escHtml(warn) + '</div>' : '') +
-        '<div class="sheet-text">Отправьте ссылку в чат труппы. По ней откроется «' + escHtml(tr.title) + '» со всеми общими комментариями. ' +
-        'Читать можно сразу, а чтобы писать комментарии для всех, актёр один раз входит через Google.</div>' +
+        '<div class="sheet-text">' + t('Отправьте ссылку в чат труппы. По ней откроется «{title}» со всеми общими комментариями. Читать можно сразу, а чтобы писать комментарии для всех, актёр один раз входит через Google.', {title: escHtml(tr.title)}) + '</div>' +
         '<input class="sheet-field" id="inviteUrl" readonly value="' + escAttr(url) + '">' +
         '<div class="qr" id="inviteQr"></div>',
       buttons: buttons
@@ -1106,17 +1556,17 @@
     var id = m[1];
     try{ history.replaceState(null, '', appBaseUrl()); }catch(e){}
     var have = state.library.filter(function(m){ return m.troupeId === id; })[0];
-    if(have){ openPlay(have.id); toast('Пьеса труппы уже в «Моих пьесах»: «' + have.title + '»'); return; }
-    if(!cloudReady()){ infoSheet('Совместная работа не настроена', 'В этой копии приложения не указаны ключи Google. Проверьте, что ссылка открыта в том же приложении, где создана труппа.'); return; }
+    if(have){ openPlay(have.id); toast(t('Пьеса труппы уже в «Моих пьесах»: «{title}»', {title: have.title})); return; }
+    if(!cloudReady()){ infoSheet(t('Совместная работа не настроена'), t('В этой копии приложения не указаны ключи Google. Проверьте, что ссылка открыта в том же приложении, где создана труппа.')); return; }
     preloadGoogle();
     joinTroupe(id, false);
   }
 
   function joinTroupe(id, viaToken){
-    busySheet('Открываю пьесу…');
+    busySheet(t('Открываю пьесу…'));
     fetchTroupe(id).then(function(t){
       var parsed = parseScript(t.text);
-      if(!parsed.entries.length) throw new Error('В таблице труппы нет текста пьесы.');
+      if(!parsed.entries.length) throw new Error(t('В таблице труппы нет текста пьесы.'));
       closeSheet();
       addPlay(t.text, [], parsed, {title: t.title, kind: t.kind, fileName: '',
         troupe: {id: id, title: t.title, isOwner: false, granted: !!viaToken}});
@@ -1125,14 +1575,14 @@
       closeSheet();
       if(!viaToken && (err.status === 400 || err.status === 403 || err.status === 404)){
         openSheet({
-          title: 'Пьеса не открылась',
-          bodyHtml: '<div class="sheet-text">Таблица труппы не открыта для всех по ссылке. Если у вас есть к ней доступ, войдите через Google. Если нет — попросите автора ссылки открыть доступ «Все, у кого есть ссылка».</div>',
+          title: t('Пьеса не открылась'),
+          bodyHtml: '<div class="sheet-text">'+t('Таблица труппы не открыта для всех по ссылке. Если у вас есть к ней доступ, войдите через Google. Если нет — попросите автора ссылки открыть доступ «Все, у кого есть ссылка».')+'</div>' + legalConsentHtml(),
           buttons: [
-            {label: 'Отмена', cls: 'ghost', onClick: closeSheet},
-            {label: 'Войти через Google', onClick: function(){
+            {label: t('Отмена'), cls: 'ghost', onClick: closeSheet},
+            {label: t('Войти через Google'), onClick: function(){
               closeSheet();
               signIn(function(e){
-                if(e){ toast('Вход через Google не выполнен'); return; }
+                if(e){ toast(t('Вход через Google не выполнен')); return; }
                 grantAccess(id, '', function(ge){ if(!ge) joinTroupe(id, true); });
               });
             }}
@@ -1140,17 +1590,17 @@
         });
         return;
       }
-      infoSheet('Пьеса не открылась', err.message || 'Проверьте интернет и попробуйте открыть ссылку ещё раз.');
+      infoSheet(t('Пьеса не открылась'), err.message || t('Проверьте интернет и попробуйте открыть ссылку ещё раз.'));
     });
   }
 
   function askName(force, cb){
     if(user.name && !force){ cb(); return; }
     var w = openSheet({
-      title: 'Как вас зовут?',
-      bodyHtml: '<div class="sheet-text">Имя увидят другие рядом с вашими комментариями.</div>' +
-        '<input class="sheet-field" id="nameInput" maxlength="40" value="' + escAttr(user.name) + '" placeholder="Например, Анна">',
-      buttons: [{label: 'Готово', onClick: function(){
+      title: t('Как вас зовут?'),
+      bodyHtml: '<div class="sheet-text">'+t('Имя увидят другие рядом с вашими комментариями.')+'</div>' +
+        '<input class="sheet-field" id="nameInput" maxlength="40" value="' + escAttr(user.name) + '" placeholder="'+escAttr(t('Например, Анна'))+'">',
+      buttons: [{label: t('Готово'), onClick: function(){
         var el = document.getElementById('nameInput');
         var v = el.value.trim();
         if(!v){ el.focus(); return; }
@@ -1168,13 +1618,12 @@
     if(!tr) return;
     var n = state.outbox.length;
     openSheet({
-      title: 'Выйти из труппы?',
-      bodyHtml: '<div class="sheet-text">Текст «' + escHtml(tr.title) + '» и ваши личные комментарии останутся на этом устройстве. ' +
-        'Общие комментарии останутся в таблице труппы — вернуться можно по ссылке-приглашению.' +
-        (n ? ' Не отправлено изменений: ' + n + ' — они пропадут.' : '') + '</div>',
+      title: t('Выйти из труппы?'),
+      bodyHtml: '<div class="sheet-text">' + t('Текст «{title}» и ваши личные комментарии останутся на этом устройстве. Общие комментарии останутся в таблице труппы — вернуться можно по ссылке-приглашению.', {title: escHtml(tr.title)}) +
+        (n ? t(' Не отправлено изменений: {n} — они пропадут.', {n: n}) : '') + '</div>',
       buttons: [
-        {label: 'Отмена', cls: 'ghost', onClick: closeSheet},
-        {label: 'Выйти', onClick: function(){
+        {label: t('Отмена'), cls: 'ghost', onClick: closeSheet},
+        {label: t('Выйти'), onClick: function(){
           closeSheet();
           state.fileName = state.fileName || (tr.title + '.txt');
           state.troupe = null;
@@ -1297,7 +1746,7 @@
     var tr = state.troupe;
     if(!tr) return;
     signIn(function(err){
-      if(err){ setSync('auth'); toast('Комментарий сохранён на устройстве. Чтобы его увидела труппа, нажмите ☁ и войдите через Google'); return; }
+      if(err){ setSync('auth'); toast(t('Комментарий сохранён на устройстве. Чтобы его увидела труппа, нажмите ☁ и войдите через Google')); return; }
       if(!tr.granted && !tr.isOwner){
         grantAccess(tr.id, tr.title, function(ge){
           if(ge){ setSync('auth'); return; }
@@ -1328,11 +1777,11 @@
     if(!b) return;
     var n = state.outbox.length;
     var titles = {
-      ok: 'Комментарии труппы обновлены',
-      busy: 'Обновляю комментарии…',
-      pending: 'Не отправлено: ' + n,
-      auth: 'Войдите через Google, чтобы отправить комментарии труппе',
-      error: 'Нет связи с таблицей труппы — нажмите, чтобы повторить'
+      ok: t('Комментарии труппы обновлены'),
+      busy: t('Обновляю комментарии…'),
+      pending: t('Не отправлено: {n}', {n: n}),
+      auth: t('Войдите через Google, чтобы отправить комментарии труппе'),
+      error: t('Нет связи с таблицей труппы — нажмите, чтобы повторить')
     };
     b.className = 'icon-btn sync-btn s-' + syncState;
     b.title = titles[syncState] || '';
@@ -1343,13 +1792,13 @@
 
   function onSyncTap(){
     if(syncState === 'auth' || (state.outbox.length && !tokenValid())){ connectAndFlush(); return; }
-    toast(syncState === 'error' ? 'Пробую связаться с таблицей ещё раз…' : 'Обновляю комментарии труппы');
+    toast(syncState === 'error' ? t('Пробую связаться с таблицей ещё раз…') : t('Обновляю комментарии труппы'));
     if(state.outbox.length) flushOutbox(); else pullComments();
   }
 
   // --- общие окна ---
   function busySheet(text){ openSheet({bodyHtml: '<div class="sheet-text">' + escHtml(text) + '</div>', buttons: []}); }
-  function infoSheet(title, text){ openSheet({title: title, bodyHtml: '<div class="sheet-text">' + escHtml(text) + '</div>', buttons: [{label: 'Понятно', onClick: closeSheet}]}); }
+  function infoSheet(title, text){ openSheet({title: title, bodyHtml: '<div class="sheet-text">' + escHtml(text) + '</div>', buttons: [{label: t('Понятно'), onClick: closeSheet}]}); }
 
   var toastTimer = null;
   function toast(msg){
@@ -1385,7 +1834,7 @@
     var RX_NUM_PREFIX = /^(\d{1,4}[A-ZА-Я]{0,2})[.):]?\s+/i;
     var RX_TRANS = /^(?:FADE (?:IN|OUT|TO)|CUT TO|SMASH CUT|MATCH CUT|DISSOLVE TO|JUMP CUT|TIME CUT|BACK TO|ЗТМ|ИЗ ЗТМ|ЗАТЕМНЕНИЕ|ИЗ ЗАТЕМНЕНИЯ|ПЕРЕХОД|СКЛЕЙКА|РЕЗКАЯ СКЛЕЙКА|НАПЛЫВ|THE END|КОНЕЦ)(?![A-Za-zА-Яа-яЁё])/i;
     var RX_SKIP = /^(?:\(\s*(?:MORE|CONT'?D|CONTINUED|ДАЛЬШЕ|ДАЛЕЕ|ПРОДОЛЖЕНИЕ(?: СЛЕДУЕТ)?)\s*\)|(?:CONTINUED|ПРОДОЛЖЕНИЕ)\s*:?|\d{1,4}\s*\.?)$/i;
-    var RX_ACT = /^(?:АКТ|ACT|ДЕЙСТВИЕ|ЧАСТЬ|PART)\s+\S.{0,40}$/;
+    var RX_ACT = /^(?:АКТ|ACT|ACTO|ДЕЙСТВИЕ|ЧАСТЬ|PART|PARTE)\s+\S.{0,40}$/;
     var RX_ACT_END = /^(?:END OF ACT|КОНЕЦ (?:АКТА|ДЕЙСТВИЯ|ЧАСТИ))/i;
     var RX_CONT = /\((?:CONT'?D|CONT\.|CONTINUING|ПРОД\.?|ПРОДОЛЖ\.?|ПРОДОЛЖАЕТ|ПРОДОЛЖЕНИЕ)\)/i;
     var LETTER = /[A-Za-zА-Яа-яЁё]/;
@@ -1529,15 +1978,15 @@
       var m = t.match(/^([^:]{1,50}):/);
       if(m && isUpperLine(m[1])) t = m[1].charAt(0) + m[1].slice(1).toLowerCase() + t.slice(m[1].length);
       // и чтобы ремарка «Сцена пуста…» или «Акт…» не стала заголовком: невидимый символ в начале
-      if(/^(?:АКТ|ACT|СЦЕНА|SCENE)\s/i.test(t)) t = '\u2060' + t;
+      if(/^(?:АКТ|ACTO|ACT|СЦЕНА|ESCENA|SCENE)\s/i.test(t)) t = '\u2060' + t;
       return t;
     }
 
     // --- пьеса «Имя (ремарка) — реплика» или «ИМЯ (ремарка). Реплика», ремарки отдельными абзацами (часто курсивом) ---
     // Разбор начинается с первой реплики: титул, список действующих лиц и вступление отбрасываются.
     var RX_DASH_LINE = /^([A-ZА-ЯЁ0-9][A-Za-zА-Яа-яЁё0-9.\-]*(?: [A-Za-zА-Яа-яЁё0-9.\-]+){0,3})\s*((?:\([^)]*\)\s*)*)(?:—|–|\s-)\s*(\S[\s\S]*)$/;
-    var RX_CAST = /^(?:действующие лица|персонажи|список (?:действующих лиц|персонажей)|действуют)\s*[:.]?$/i;
-    var RX_PLAY_HEAD = /^(действие|акт|часть|картина|сцена|явление|эпизод)\s+(?:\d+|[IVXLC]+|(?:перв|втор|трет|четв[её]рт|пят|шест|седьм|восьм|девят|десят|одиннадцат|двенадцат)[а-яё]*)(?=$|[\s.:,—–-])[^—–]{0,40}$/i;
+    var RX_CAST = /^(?:действующие лица|персонажи|список (?:действующих лиц|персонажей)|действуют|characters|cast(?: of characters)?|dramatis personae|personajes|reparto)\s*[:.]?$/i;
+    var RX_PLAY_HEAD = /^(действие|акт|часть|картина|сцена|явление|эпизод|act|scene|part|acto|escena|cuadro|parte|jornada)\s+(?:\d+|[IVXLC]+|(?:перв|втор|трет|четв[её]рт|пят|шест|седьм|восьм|девят|десят|одиннадцат|двенадцат)[а-яё]*|(?:one|two|three|four|five|six|seven|eight|nine|ten|first|second|third|fourth|fifth|primer|segund|tercer|cuart|quint|sext|uno|dos|tres|cuatro|cinco|seis)[a-záéíóú]*)(?=$|[\s.:,—–-])[^—–]{0,40}$/i;
 
     // «ГОЛОС. Алло…», «ВОР (очень удивлен). Мария…» — имя прописными, затем точка
     var RX_CAPS_DOT_LINE = /^([A-ZА-ЯЁ][A-ZА-ЯЁ0-9\-]*(?: [A-ZА-ЯЁ0-9\-]+){0,3})\s*((?:\([^)]*\)\s*)*)\.\s*(\S[\s\S]*)$/;
@@ -1577,8 +2026,8 @@
       var out = [], actN = 0, scN = 0;
       function head(t){
         t = t.replace(/[.:]\s*$/, '');
-        if(/^(действие|акт|часть)/i.test(t)){ actN++; out.push('АКТ ' + actN + '. ' + t); }
-        else { scN++; out.push('СЦЕНА ' + scN + '. ' + t); }
+        if(/^(действие|акт|часть|act|part|acto|parte|jornada)/i.test(t)){ actN++; out.push(headWord('act') + ' ' + actN + '. ' + t); }
+        else { scN++; out.push(headWord('scene') + ' ' + scN + '. ' + t); }
       }
       // заголовки «Действие первое», «Картина 1» прямо перед первой репликой сохраняем — для оглавления
       paras.slice(from, start).filter(isPlayHead).slice(-2).forEach(function(p){ head(p.text); });
@@ -1620,10 +2069,10 @@
         if(e.type === 'act'){
           actN++;
           var at = e.text.replace(/\s+/g, ' ').trim();
-          out.push(/^(?:АКТ|ACT)\s+\S/i.test(at) ? at : 'АКТ ' + actN + '. ' + at);
+          out.push(/^(?:АКТ|ACTO|ACT)\s+\S/i.test(at) ? at : headWord('act') + ' ' + actN + '. ' + at);
         } else if(e.type === 'scene'){
           sceneN++;
-          out.push('СЦЕНА ' + (e.num || sceneN) + '. ' + e.text);
+          out.push(headWord('scene') + ' ' + (e.num || sceneN) + '. ' + e.text);
         } else if(e.type === 'line'){
           var lt = joinParts(e.parts);
           if(lt) out.push(e.speaker + ': ' + lt);
@@ -1705,9 +2154,9 @@
     }
     function fromFdx(xml){
       var doc = new DOMParser().parseFromString(xml, 'application/xml');
-      if(doc.getElementsByTagName('parsererror').length) throw new Error('Файл .fdx повреждён.');
+      if(doc.getElementsByTagName('parsererror').length) throw new Error(t('Файл .fdx повреждён.'));
       var content = doc.getElementsByTagName('Content')[0];
-      if(!content) throw new Error('В файле .fdx нет текста сценария.');
+      if(!content) throw new Error(t('В файле .fdx нет текста сценария.'));
       var ps = content.getElementsByTagName('Paragraph'), paras = [], plain = [];
       for(var i = 0; i < ps.length; i++){
         var p = ps[i];
@@ -1724,14 +2173,14 @@
 
     // --- Word (.docx): по стилям абзацев, а без них — по отступам и выравниванию ---
     function inflateRaw(data){
-      if(typeof DecompressionStream === 'undefined') return Promise.reject(new Error('Этот браузер не умеет читать .docx. Обновите его или сохраните файл как PDF.'));
+      if(typeof DecompressionStream === 'undefined') return Promise.reject(new Error(t('Этот браузер не умеет читать .docx. Обновите его или сохраните файл как PDF.')));
       var stream = new Response(data).body.pipeThrough(new DecompressionStream('deflate-raw'));
       return new Response(stream).arrayBuffer().then(function(b){ return new Uint8Array(b); });
     }
     function unzip(buf, wanted){
       var dv = new DataView(buf), u8 = new Uint8Array(buf), n = u8.length, eocd = -1;
       for(var i = n - 22; i >= Math.max(0, n - 65557); i--) if(dv.getUint32(i, true) === 0x06054b50){ eocd = i; break; }
-      if(eocd < 0) return Promise.reject(new Error('Файл повреждён или это не .docx.'));
+      if(eocd < 0) return Promise.reject(new Error(t('Файл повреждён или это не .docx.')));
       var count = dv.getUint16(eocd + 10, true), p = dv.getUint32(eocd + 16, true), out = {}, jobs = [];
       var dec = new TextDecoder('utf-8');
       for(var k = 0; k < count; k++){
@@ -1757,7 +2206,7 @@
     }
     function fromDocx(buf){
       return unzip(buf, ['word/document.xml', 'word/styles.xml']).then(function(f){
-        if(!f['word/document.xml']) throw new Error('Это не документ Word (.docx).');
+        if(!f['word/document.xml']) throw new Error(t('Это не документ Word (.docx).'));
         var P = new DOMParser(), styles = {};
         if(f['word/styles.xml']){
           var sd = P.parseFromString(f['word/styles.xml'], 'application/xml');
@@ -1898,7 +2347,7 @@
     }
     function fromPdfPages(pages){
       var lines = pdfLines(pages);
-      if(!lines.some(function(l){ return l.t; })) throw new Error('В PDF нет текста — похоже, это скан. Нужен PDF, сохранённый из программы, а не отсканированный.');
+      if(!lines.some(function(l){ return l.t; })) throw new Error(t('В PDF нет текста — похоже, это скан. Нужен PDF, сохранённый из программы, а не отсканированный.'));
       var plain = lines.map(function(l){ return l.t; }).join('\n').replace(/\n{3,}/g, '\n\n');
       return choose({text: plain}, classify(lines, {}), '', '', dashPlay(linesToBlocks(lines)));
     }
@@ -1915,7 +2364,7 @@
         })(n);
         return chain.then(function(){ return fromPdfPages(pages); });
       }, function(err){
-        if(err && /Не загрузилось/.test(err.message)) throw new Error('Не удалось загрузить модуль чтения PDF. Проверьте интернет.');
+        if(err && err.code === 'load') throw new Error(t('Не удалось загрузить модуль чтения PDF. Проверьте интернет.'));
         throw err;
       });
     }
@@ -1958,7 +2407,7 @@
   function writeJSON(k, v){
     try{ localStorage.setItem(k, JSON.stringify(v)); return true; }
     catch(e){
-      if(!storageWarned){ storageWarned = true; toast('Память браузера заполнена. Удалите ненужные пьесы в «Мои пьесы».'); }
+      if(!storageWarned){ storageWarned = true; toast(t('Память браузера заполнена. Удалите ненужные пьесы в «Мои пьесы».')); }
       return false;
     }
   }
@@ -1986,7 +2435,7 @@
     var text = normalizeText(d.scriptText);
     var parsed = parseScript(text);
     state.playId = id;
-    state.title = d.title || 'Без названия';
+    state.title = d.title || t('Без названия');
     state.kind = d.kind || 'play';
     state.scriptText = text;
     state.fileName = d.fileName || '';
@@ -2021,7 +2470,7 @@
   function addPlay(text, comments, parsed, meta){
     state.playId = newPlayId();
     applyScript(text, comments, meta.fileName, parsed);
-    state.title = meta.title || 'Без названия';
+    state.title = meta.title || t('Без названия');
     state.kind = meta.kind || 'play';
     state.tocCollapsedActs = {};
     if(meta.troupe) state.troupe = meta.troupe;
@@ -2039,7 +2488,7 @@
     if(!d || !d.scriptText){
       state.library = state.library.filter(function(m){ return m.id !== id; });
       writeJSON(LIB_KEY, state.library);
-      toast('Эта пьеса не найдена в памяти браузера');
+      toast(t('Эта пьеса не найдена в памяти браузера'));
       render(); return;
     }
     loadPlayData(id, d);
@@ -2058,24 +2507,24 @@
   function renderLibrary(){
     var list = state.library.slice().sort(function(a, b){ return (b.updatedAt || 0) - (a.updatedAt || 0); });
     var rows = list.map(function(m){
-      var sub = [m.kind === 'screenplay' ? 'сценарий' : 'пьеса'];
-      if(m.myRole) sub.push('роль ' + m.myRole);
-      if(m.troupeId) sub.push('труппа');
-      if(m.outbox) sub.push('не отправлено ' + m.outbox);
+      var sub = [m.kind === 'screenplay' ? t('сценарий') : t('пьеса')];
+      if(m.myRole) sub.push(t('роль {role}', {role: m.myRole}));
+      if(m.troupeId) sub.push(t('труппа'));
+      if(m.outbox) sub.push(t('не отправлено {n}', {n: m.outbox}));
       return '<div class="lib-row'+(m.id === state.playId ? ' current' : '')+'">' +
-        '<button class="lib-open" data-id="'+escAttr(m.id)+'"><span class="lib-title">'+escHtml(m.title || 'Без названия')+'</span>' +
+        '<button class="lib-open" data-id="'+escAttr(m.id)+'"><span class="lib-title">'+escHtml(m.title || t('Без названия'))+'</span>' +
         '<span class="lib-sub">'+escHtml(sub.join(', '))+'</span></button>' +
-        '<button class="lib-more" data-id="'+escAttr(m.id)+'" aria-label="Действия с пьесой">&#8943;</button>' +
+        '<button class="lib-more" data-id="'+escAttr(m.id)+'" aria-label="'+escAttr(t('Действия с пьесой'))+'">&#8943;</button>' +
       '</div>';
     }).join('');
     app.innerHTML =
       '<div class="toc-wrap">' +
         '<div class="toc-header">' +
-          (state.playId ? '<button class="icon-btn" id="libBack" aria-label="Вернуться к пьесе">&#8592;</button>' : '') +
-          '<div class="eyebrow">Мои пьесы</div>' +
+          (state.playId ? '<button class="icon-btn" id="libBack" aria-label="'+escAttr(t('Вернуться к пьесе'))+'">&#8592;</button>' : '') +
+          '<div class="eyebrow">'+t('Мои пьесы')+'</div>' +
         '</div>' +
         '<div class="toc-list lib-list">'+rows+'</div>' +
-        '<div class="lib-add"><button class="btn" id="libAdd">Добавить пьесу</button></div>' +
+        '<div class="lib-add"><button class="btn" id="libAdd">'+t('Добавить пьесу')+'</button></div>' +
       '</div>';
     var back = document.getElementById('libBack');
     if(back) back.addEventListener('click', function(){ openPlay(state.playId); });
@@ -2096,27 +2545,27 @@
     var d = storedPlay(id);
     var n = d && d.comments ? d.comments.length : 0;
     var buttons = [
-      {label:'Удалить', cls:'danger', onClick: function(){ closeSheet(); confirmDeletePlay(id); }},
-      {label:'Переименовать', cls:'ghost', onClick: function(){ closeSheet(); renamePlay(id); }}
+      {label: t('Удалить'), cls:'danger', onClick: function(){ closeSheet(); confirmDeletePlay(id); }},
+      {label: t('Переименовать'), cls:'ghost', onClick: function(){ closeSheet(); renamePlay(id); }}
     ];
-    if(n) buttons.push({label:'Выгрузить с комментариями', cls:'ghost', onClick: function(){ closeSheet(); exportAnnotated(d); }});
-    buttons.push({label:'Открыть', onClick: function(){ closeSheet(); openPlay(id); }});
-    openSheet({title: meta.title || 'Без названия', buttons: buttons, bodyHtml:
-      '<div class="sheet-text">'+(meta.kind === 'screenplay' ? 'Сценарий' : 'Пьеса') +
-      (meta.myRole ? ', роль ' + escHtml(meta.myRole) : '') +
-      (meta.troupeId ? ', общие комментарии труппы' : '') +
-      (n ? '. Комментариев: ' + n : '') + '.</div>'});
+    if(n) buttons.push({label: t('Выгрузить с комментариями'), cls:'ghost', onClick: function(){ closeSheet(); exportAnnotated(d); }});
+    buttons.push({label: t('Открыть'), onClick: function(){ closeSheet(); openPlay(id); }});
+    openSheet({title: meta.title || t('Без названия'), buttons: buttons, bodyHtml:
+      '<div class="sheet-text">'+(meta.kind === 'screenplay' ? t('Сценарий') : t('Пьеса')) +
+      (meta.myRole ? t(', роль {role}', {role: escHtml(meta.myRole)}) : '') +
+      (meta.troupeId ? t(', общие комментарии труппы') : '') +
+      (n ? t('. Комментариев: {n}', {n: n}) : '') + '.</div>'});
   }
 
   function renamePlay(id){
     var meta = state.library[indexOfPlay(id)];
     if(!meta) return;
     var w = openSheet({
-      title: 'Название пьесы',
+      title: t('Название пьесы'),
       bodyHtml: '<input class="sheet-field" id="playTitle" maxlength="80" value="'+escAttr(meta.title || '')+'">',
       buttons: [
-        {label:'Отмена', cls:'ghost', onClick: closeSheet},
-        {label:'Сохранить', onClick: function(){
+        {label: t('Отмена'), cls:'ghost', onClick: closeSheet},
+        {label: t('Сохранить'), onClick: function(){
           var v = document.getElementById('playTitle').value.trim();
           if(!v) return;
           closeSheet();
@@ -2138,9 +2587,9 @@
     var meta = state.library[indexOfPlay(id)] || {};
     var d = storedPlay(id) || {};
     var own = (d.comments || []).filter(function(c){ return c.scope !== 'shared' || c.pending; }).length;
-    var text = '«' + escHtml(d.title || meta.title || 'Без названия') + '» будет удалена с этого устройства вместе с ролью и прогрессом.' +
-      (d.troupe ? ' Таблица труппы на Google Диске останется — вернуться можно по ссылке-приглашению.' : '') +
-      (own ? ' Ваших комментариев здесь: ' + own + ' — выгрузить текст с ними перед удалением?' : '');
+    var text = t('«{title}» будет удалена с этого устройства вместе с ролью и прогрессом.', {title: escHtml(d.title || meta.title || t('Без названия'))}) +
+      (d.troupe ? t(' Таблица труппы на Google Диске останется — вернуться можно по ссылке-приглашению.') : '') +
+      (own ? t(' Ваших комментариев здесь: {n} — выгрузить текст с ними перед удалением?', {n: own}) : '');
     function doDelete(){
       try{ localStorage.removeItem(PLAY_PREFIX + id); localStorage.removeItem(ANNOTATED_KEY + ':' + id); }catch(e){}
       state.library = state.library.filter(function(m){ return m.id !== id; });
@@ -2150,14 +2599,14 @@
       persist();
       render();
     }
-    var buttons = [{label:'Отмена', cls:'ghost', onClick: closeSheet}];
+    var buttons = [{label: t('Отмена'), cls:'ghost', onClick: closeSheet}];
     if(own){
-      buttons.push({label:'Удалить без выгрузки', cls:'ghost', onClick: function(){ closeSheet(); doDelete(); }});
-      buttons.push({label:'Выгрузить и удалить', onClick: function(){ exportAnnotated(d); closeSheet(); setTimeout(doDelete, 300); }});
+      buttons.push({label: t('Удалить без выгрузки'), cls:'ghost', onClick: function(){ closeSheet(); doDelete(); }});
+      buttons.push({label: t('Выгрузить и удалить'), onClick: function(){ exportAnnotated(d); closeSheet(); setTimeout(doDelete, 300); }});
     } else {
-      buttons.push({label:'Удалить', onClick: function(){ closeSheet(); doDelete(); }});
+      buttons.push({label: t('Удалить'), onClick: function(){ closeSheet(); doDelete(); }});
     }
-    openSheet({title: 'Удалить пьесу?', bodyHtml: '<div class="sheet-text">' + text + '</div>', buttons: buttons});
+    openSheet({title: t('Удалить пьесу?'), bodyHtml: '<div class="sheet-text">' + text + '</div>', buttons: buttons});
   }
 
   // ---------------- Persistence ----------------
@@ -2181,8 +2630,8 @@
     if(data.scriptText){
       // данные прежней версии (одна пьеса) становятся первой пьесой библиотеки
       var id = newPlayId();
-      var title = (data.fileName || '').replace(/\.[a-z0-9]{2,8}$/i, '').replace(/ \(с комментариями\)$/, '') ||
-        (data.troupe && data.troupe.title) || 'Моя пьеса';
+      var title = (data.fileName || '').replace(/\.[a-z0-9]{2,8}$/i, '').replace(RX_ANN_SUFFIX, '') ||
+        (data.troupe && data.troupe.title) || t('Моя пьеса');
       var snap = {title: title, kind: 'play'};
       ['scriptText','fileName','myRole','mode','pointer','selection','comments','revealedOwn','troupe','outbox'].forEach(function(k){ snap[k] = data[k]; });
       writeJSON(PLAY_PREFIX + id, snap);
@@ -2207,13 +2656,13 @@
     var name = file.name || '';
     var ext = ((name.match(/\.([^.]+)$/) || ['', ''])[1]).toLowerCase();
     if(UNSUPPORTED.test(ext)){
-      infoSheet('Этот формат не открыть', 'Сохраните файл как .docx, PDF, .fdx (Final Draft) или .fountain и загрузите ещё раз.');
+      infoSheet(t('Этот формат не открыть'), t('Сохраните файл как .docx, PDF, .fdx (Final Draft) или .fountain и загрузите ещё раз.'));
       return;
     }
-    busySheet('Читаю файл…');
+    busySheet(t('Читаю файл…'));
     var reader = new FileReader();
     reader.onload = function(e){ importFile({name: name, ext: ext, data: e.target.result}); };
-    reader.onerror = function(){ closeSheet(); infoSheet('Не удалось прочитать файл', 'Попробуйте выбрать его ещё раз.'); };
+    reader.onerror = function(){ closeSheet(); infoSheet(t('Не удалось прочитать файл'), t('Попробуйте выбрать его ещё раз.')); };
     reader.readAsArrayBuffer(file);
   }
 
@@ -2226,21 +2675,20 @@
     RoleImport.fromFile(f).then(function(res){
       closeSheet();
       if(!res.parsed.entries.length){
-        infoSheet('Не удалось найти реплики', 'Пьеса: имена ролей ПРОПИСНЫМИ БУКВАМИ с двоеточием, реплики разделены пустой строкой. ' +
-          'Сценарий: формат американки (имя персонажа ПРОПИСНЫМИ отдельной строкой, реплика под ним).');
+        infoSheet(t('Не удалось найти реплики'), t('Пьеса: имена ролей ПРОПИСНЫМИ БУКВАМИ с двоеточием, реплики разделены пустой строкой. Сценарий: формат американки (имя персонажа ПРОПИСНЫМИ отдельной строкой, реплика под ним).'));
         return;
       }
-      var title = res.title || f.name.replace(/\.[a-z0-9]{2,8}$/i, '').replace(/ \(с комментариями\)$/, '').trim() ||
-        'Пьеса от ' + new Date().toLocaleDateString('ru-RU');
+      var title = res.title || f.name.replace(/\.[a-z0-9]{2,8}$/i, '').replace(RX_ANN_SUFFIX, '').trim() ||
+        t('Пьеса от {date}', {date: new Date().toLocaleDateString(LOCALE())});
       addPlay(res.text, res.comments || [], res.parsed, {title: title, kind: res.kind, fileName: f.name});
       render();
       if(res.kind === 'screenplay'){
         var sc = res.parsed.sections.scenes.length, sp = res.parsed.speakers.length;
-        toast('Сценарий распознан: ' + sc + ' ' + pluralRu(sc, ['сцена','сцены','сцен']) + ', ' + sp + ' ' + pluralRu(sp, ['персонаж','персонажа','персонажей']));
+        toast(t('Сценарий распознан: {a}, {b}', {a: plural(sc, 'сцена'), b: plural(sp, 'персонаж')}));
       }
     }).catch(function(err){
       closeSheet();
-      infoSheet('Не удалось прочитать файл', (err && err.message) || String(err));
+      infoSheet(t('Не удалось прочитать файл'), (err && err.message) || String(err));
     });
   }
 
@@ -2409,21 +2857,21 @@
     app.innerHTML =
       '<div class="upload-wrap">' +
         '<div>' +
-          '<div class="eyebrow">Прогонка · off-book</div>' +
-          '<div class="marquee">'+(hasLib ? 'Новая<br><span>пьеса</span>' : 'Заучивание<br><span>роли</span>')+'</div>' +
-          '<div class="sub">Пьеса — «ИМЯ: реплика», «Имя (ремарка) — реплика» или «ИМЯ. Реплика», реплики отдельными абзацами. ' +
-            'Сценарий в формате американки — Fountain, Final Draft (.fdx), PDF, Word (.docx) или .txt.</div>' +
+          '<div class="eyebrow">'+t('Прогонка · off-book')+'</div>' +
+          '<div class="marquee">'+(hasLib ? t('Новая')+'<br><span>'+t('пьеса')+'</span>' : t('Заучивание')+'<br><span>'+t('роли')+'</span>')+'</div>' +
+          '<div class="sub">'+t('Пьеса — «ИМЯ: реплика», «Имя (ремарка) — реплика» или «ИМЯ. Реплика», реплики отдельными абзацами. Сценарий в формате американки — Fountain, Final Draft (.fdx), PDF, Word (.docx) или .txt.')+'</div>' +
         '</div>' +
         '<label class="dropzone" id="dz">' +
           '<div class="icon">&#9636;</div>' +
-          '<div class="label">Выбрать файл</div>' +
+          '<div class="label">'+t('Выбрать файл')+'</div>' +
           '<div class="hint">txt, fountain, fdx, pdf, docx</div>' +
           '<input type="file" id="fileInput">' +
         '</label>' +
-        '<div class="or">или вставьте текст</div>' +
-        '<textarea class="paste" id="pasteArea" placeholder="ИВАН:\nТы сегодня приходил?\n\nМАРИЯ:\nДа, около шести."></textarea>' +
-        '<button class="btn" id="pasteBtn">Разобрать текст</button>' +
-        (hasLib ? '<button class="btn ghost" id="cancelUpload">'+(state.playId ? 'Вернуться к пьесе' : 'Мои пьесы')+'</button>' : '') +
+        '<div class="or">'+t('или вставьте текст')+'</div>' +
+        '<textarea class="paste" id="pasteArea" placeholder="'+escAttr(t('ИВАН:\nТы сегодня приходил?\n\nМАРИЯ:\nДа, около шести.'))+'"></textarea>' +
+        '<button class="btn" id="pasteBtn">'+t('Разобрать текст')+'</button>' +
+        (hasLib ? '<button class="btn ghost" id="cancelUpload">'+(state.playId ? t('Вернуться к пьесе') : t('Мои пьесы'))+'</button>' : '') +
+        legalLinksHtml() +
       '</div>';
 
     document.getElementById('fileInput').addEventListener('change', function(e){
@@ -2448,17 +2896,17 @@
     var chips = roles.map(function(sp, i){
       var rot = (i % 2 === 0) ? '-1.5deg' : '1.2deg';
       return '<button class="tape" data-role="'+escAttr(sp.name)+'" style="background:'+sp.color+'; --rot:'+rot+';">'+
-        escHtml(sp.name) + '<span class="count">'+sp.count+' реплик'+pluralSuffix(sp.count)+'</span></button>';
+        escHtml(sp.name) + '<span class="count">'+plural(sp.count, 'реплика')+'</span></button>';
     }).join('');
 
     app.innerHTML =
       '<div class="role-wrap">' +
         '<div>' +
-          '<div class="eyebrow">'+(state.troupe ? 'Труппа «'+escHtml(state.troupe.title)+'»' : 'Шаг 2 из 2')+'</div>' +
-          '<h2 style="font-size:19px; margin-top:4px;">Какую роль учим?</h2>' +
+          '<div class="eyebrow">'+(state.troupe ? t('Труппа «{title}»', {title: escHtml(state.troupe.title)}) : t('Шаг 2 из 2'))+'</div>' +
+          '<h2 style="font-size:19px; margin-top:4px;">'+t('Какую роль учим?')+'</h2>' +
         '</div>' +
         '<div class="role-list">'+chips+'</div>' +
-        '<div class="no-role"><button class="btn ghost" id="noRole">Смотреть весь текст без роли</button></div>' +
+        '<div class="no-role"><button class="btn ghost" id="noRole">'+t('Смотреть весь текст без роли')+'</button></div>' +
       '</div>';
 
     Array.prototype.forEach.call(document.querySelectorAll('.tape'), function(btn){
@@ -2467,14 +2915,6 @@
     document.getElementById('noRole').addEventListener('click', function(){
       state.myRole = null; state.mode='full'; resetProgress(); recomputeView(); state.screen='read'; persist(); render();
     });
-  }
-
-  function pluralSuffix(n){
-    // simple ru pluralization for "реплика/реплики/реплик"
-    var n10 = n % 10, n100 = n % 100;
-    if(n10===1 && n100!==11) return 'а';
-    if(n10>=2 && n10<=4 && (n100<10 || n100>=20)) return 'и';
-    return '';
   }
 
   // ---------------- Render: Reading screen ----------------
@@ -2491,7 +2931,7 @@
 
     var roleTagHtml = state.myRole
       ? '<button class="role-tag" id="roleTagBtn" style="background:'+roleColor+'; border:none; cursor:pointer;">'+escHtml(state.myRole)+'</button>'
-      : '<button class="role-tag" id="roleTagBtn" style="background:#3a332b; border:none; cursor:pointer;">роль &#8250;</button>';
+      : '<button class="role-tag" id="roleTagBtn" style="background:#3a332b; border:none; cursor:pointer;">'+t('роль')+' &#8250;</button>';
 
     var hasSections = (state.sections.acts.length + state.sections.scenes.length) > 0;
 
@@ -2499,17 +2939,17 @@
     var showProgress = state.mode !== 'full' && max > 0;
     var pct = showProgress ? Math.round((ownProgress()/max)*100) : 0;
 
-    var currentModeLabel = (MODES.filter(function(m){return m.id===state.mode;})[0] || MODES[0]).label;
+    var currentModeLabel = t((MODES.filter(function(m){return m.id===state.mode;})[0] || MODES[0]).label);
 
     app.innerHTML =
       '<div class="topbar">' +
-        '<button class="icon-btn" id="tocIconBtn" title="Оглавление">&#9776;</button>' +
+        '<button class="icon-btn" id="tocIconBtn" title="'+escAttr(t('Оглавление'))+'">&#9776;</button>' +
         roleTagHtml +
         '<button class="mode-trigger-btn" id="modeMenuToggle" style="margin-right:auto;">'+
           (state.modeMenuOpen ? '&#9650; ' : '&#9660; ') + escHtml(currentModeLabel) +
         '</button>' +
         (state.troupe ? '<button class="icon-btn sync-btn" id="syncBtn"></button>' : '') +
-        '<button class="icon-btn" id="settingsBtn" title="Настройки" style="font-size:22px;">&#9881;</button>' +
+        '<button class="icon-btn" id="settingsBtn" title="'+escAttr(t('Настройки'))+'" style="font-size:22px;">&#9881;</button>' +
         (state.modeMenuOpen ? renderModeMenu() : '') +
         (state.settingsOpen ? renderSettingsPanel() : '') +
       '</div>' +
@@ -2559,11 +2999,12 @@
     var max = ownLineCount();
     var done = max > 0 && ownProgress() >= max;
     if(state.mode === 'seq-own'){
-      return done ? 'Все реплики открыты · выберите «Свои реплики» ещё раз, чтобы скрыть'
-                  : 'Нажмите на скрытую реплику, чтобы открыть её';
+      return done ? t('Все реплики открыты · выберите «{mode}» ещё раз, чтобы скрыть', {mode: t('Свои реплики')})
+                  : t('Нажмите на скрытую реплику, чтобы открыть её');
     }
-    return done ? 'Готово · нажмите «Свои реплики» ещё раз, чтобы начать сначала'
-                : 'Нажмите на текст, чтобы открыть следующую реплику';
+    var cur = (MODES.filter(function(m){ return m.id === state.mode; })[0] || MODES[0]).label;
+    return done ? t('Готово · выберите «{mode}» ещё раз, чтобы начать сначала', {mode: t(cur)})
+                : t('Нажмите на текст, чтобы открыть следующую реплику');
   }
 
   // Обновляет прогресс и подсказку без перерисовки экрана (сохраняется позиция прокрутки)
@@ -2585,7 +3026,7 @@
   // ---------------- Mode dropdown menu ----------------
   function renderModeMenu(){
     var items = MODES.map(function(m){
-      return '<button class="mode-menu-item'+(state.mode===m.id?' active':'')+'" data-mode="'+m.id+'">'+m.label+'</button>';
+      return '<button class="mode-menu-item'+(state.mode===m.id?' active':'')+'" data-mode="'+m.id+'">'+t(m.label)+'</button>';
     }).join('');
     return '<div class="mode-menu" id="modeMenu">'+items+'</div>';
   }
@@ -2600,7 +3041,7 @@
   function renderSettingsPanel(){
     return '<div class="settings-panel" id="settingsPanel">' +
       '<div class="settings-row">' +
-        '<span class="settings-label">Размер текста</span>' +
+        '<span class="settings-label">'+t('Размер текста')+'</span>' +
         '<div class="stepper">' +
           '<button class="stepper-btn" id="fontMinus">&minus;</button>' +
           '<span class="stepper-val" id="fontVal">'+state.fontScale.toFixed(1)+'&times;</span>' +
@@ -2608,16 +3049,23 @@
         '</div>' +
       '</div>' +
       '<div class="settings-row">' +
-        '<span class="settings-label">Ночной режим</span>' +
+        '<span class="settings-label">'+t('Язык')+'</span>' +
+        '<div class="lang-seg" role="group" aria-label="'+escAttr(t('Язык'))+'">' + LANGS.map(function(l){
+          return '<button type="button" class="'+(l.id === LANG ? 'active' : '')+'" data-setlang="'+l.id+'" title="'+l.name+'" lang="'+l.id+'">'+l.short+'</button>';
+        }).join('') + '</div>' +
+      '</div>' +
+      '<div class="settings-row">' +
+        '<span class="settings-label">'+t('Ночной режим')+'</span>' +
         '<button class="switch'+(state.nightMode?' on':'')+'" id="nightSwitch" role="switch" aria-checked="'+(state.nightMode?'true':'false')+'"><span class="switch-knob"></span></button>' +
       '</div>' +
       '<button class="settings-link" id="settingsExportBtn">'+exportLabel()+'</button>' +
-      '<button class="settings-link" id="settingsLibraryBtn">Мои пьесы ('+state.library.length+')</button>' +
-      '<button class="settings-link" id="settingsUploadBtn">Добавить пьесу</button>' +
+      '<button class="settings-link" id="settingsLibraryBtn">'+t('Мои пьесы ({n})', {n: state.library.length})+'</button>' +
+      '<button class="settings-link" id="settingsUploadBtn">'+t('Добавить пьесу')+'</button>' +
       troupeSettingsHtml() +
       '<div class="settings-note">'+(state.troupe
-        ? 'Долгое нажатие на слово — комментарий к этому месту. «Видят все» — для всей труппы, «Только мне» — хранится только на этом устройстве.'
-        : 'Долгое нажатие на слово — комментарий к этому месту. Нажатие на комментарий — изменить или удалить.')+'</div>' +
+        ? t('Долгое нажатие на слово — комментарий к этому месту. «Видят все» — для всей труппы, «Только мне» — хранится только на этом устройстве.')
+        : t('Долгое нажатие на слово — комментарий к этому месту. Нажатие на комментарий — изменить или удалить.'))+'</div>' +
+      legalLinksHtml() +
     '</div>';
   }
 
@@ -2625,20 +3073,20 @@
     var tr = state.troupe;
     if(!tr){
       return (cloudReady() && state.scriptText)
-        ? '<button class="settings-link" id="setInvite">Пригласить труппу — общий текст и комментарии</button>' : '';
+        ? '<button class="settings-link" id="setInvite">'+t('Пригласить труппу — общий текст и комментарии')+'</button>' : '';
     }
     return '<div class="settings-group">' +
-      '<span class="settings-label">Труппа «'+escHtml(tr.title)+'»</span>' +
-      '<button class="settings-link" id="setInvite">Ссылка для труппы</button>' +
-      (tr.isOwner ? '<a class="settings-link" id="setSheet" target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/'+encodeURIComponent(tr.id)+'/edit">Открыть таблицу труппы</a>' : '') +
-      '<button class="settings-link" id="setName">Моё имя: '+escHtml(user.name || 'не указано')+'</button>' +
-      '<button class="settings-link" id="setLeave">Выйти из труппы</button>' +
+      '<span class="settings-label">'+t('Труппа «{title}»', {title: escHtml(tr.title)})+'</span>' +
+      '<button class="settings-link" id="setInvite">'+t('Ссылка для труппы')+'</button>' +
+      (tr.isOwner ? '<a class="settings-link" id="setSheet" target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/'+encodeURIComponent(tr.id)+'/edit">'+t('Открыть таблицу труппы')+'</a>' : '') +
+      '<button class="settings-link" id="setName">'+t('Моё имя: {name}', {name: escHtml(user.name || t('не указано'))})+'</button>' +
+      '<button class="settings-link" id="setLeave">'+t('Выйти из труппы')+'</button>' +
     '</div>';
   }
 
   function exportLabel(){
     var n = (state.comments || []).length;
-    return 'Выгрузить текст с комментариями' + (n ? ' ('+n+')' : '');
+    return t('Выгрузить текст с комментариями') + (n ? ' ('+n+')' : '');
   }
 
   function wireSettingsPanel(){
@@ -2648,11 +3096,20 @@
     document.getElementById('settingsUploadBtn').addEventListener('click', function(ev){ ev.stopPropagation(); changeScript(); });
     document.getElementById('settingsExportBtn').addEventListener('click', function(ev){ ev.stopPropagation(); exportAnnotated(); });
     document.getElementById('settingsLibraryBtn').addEventListener('click', function(ev){ ev.stopPropagation(); openLibrary(); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-setlang]'), function(b){
+      b.addEventListener('click', function(ev){
+        ev.stopPropagation();
+        var id = b.getAttribute('data-setlang');
+        if(id === LANG) return;
+        setLang(id);
+        render();
+      });
+    });
     function closeThen(fn){ return function(ev){ ev.stopPropagation(); state.settingsOpen = false; render(); fn(); }; }
     var inv = document.getElementById('setInvite');
     if(inv) inv.addEventListener('click', closeThen(function(){ if(state.troupe) showInvite(''); else startCreateTroupe(); }));
     var nm = document.getElementById('setName');
-    if(nm) nm.addEventListener('click', closeThen(function(){ askName(true, function(){ toast('Имя сохранено. Новые комментарии будут подписаны «' + user.name + '»'); }); }));
+    if(nm) nm.addEventListener('click', closeThen(function(){ askName(true, function(){ toast(t('Имя сохранено. Новые комментарии будут подписаны «{name}»', {name: user.name})); }); }));
     var lv = document.getElementById('setLeave');
     if(lv) lv.addEventListener('click', closeThen(leaveTroupe));
     var sh = document.getElementById('setSheet');
@@ -2686,7 +3143,7 @@
     var entries = state.viewEntries || [];
 
     if(!entries.length){
-      pageEl.innerHTML = '<div class="done-msg">В этой части текста нет реплик</div>';
+      pageEl.innerHTML = '<div class="done-msg">'+t('В этой части текста нет реплик')+'</div>';
       return;
     }
 
@@ -2712,7 +3169,7 @@
         else{ html += maskedRow(e, color, '···', e.idx); }
       });
       var maxOwn = ownLineCount();
-      if(maxOwn > 0 && revealedOwnCount() >= maxOwn) html += '<div class="done-msg">— все реплики открыты —</div>';
+      if(maxOwn > 0 && revealedOwnCount() >= maxOwn) html += '<div class="done-msg">'+t('— все реплики открыты —')+'</div>';
       pageEl.innerHTML = html;
       return;
     }
@@ -2753,7 +3210,7 @@
       html += maskedRow(e, color, maskContent);
     }
 
-    if(targetEntryIndex >= entries.length) html += '<div class="done-msg">— конец текста —</div>';
+    if(targetEntryIndex >= entries.length) html += '<div class="done-msg">'+t('— конец текста —')+'</div>';
 
     pageEl.innerHTML = html;
   }
@@ -2795,34 +3252,34 @@
 
     function isActive(type, idx){ return sel.type===type && sel.entryIdx===idx; }
 
-    var html = '<button class="toc-row toc-all'+(sel.type==='all'?' active':'')+'" data-type="all">Весь текст</button>';
+    var html = '<button class="toc-row toc-all'+(sel.type==='all'?' active':'')+'" data-type="all">'+t('Весь текст')+'</button>';
 
     acts.forEach(function(a){
       var actScenes = scenes.filter(function(s){ return s.actEntryIdx === a.entryIdx; });
       var collapsed = !!state.tocCollapsedActs[a.entryIdx];
       html += '<div class="toc-act-row">' +
-        '<button class="toc-row toc-act'+(isActive('act', a.entryIdx)?' active':'')+'" data-type="act" data-idx="'+a.entryIdx+'">Акт '+escHtml(a.number)+(a.title?': '+escHtml(a.title):'')+'</button>' +
-        (actScenes.length ? '<button class="toc-act-collapse" data-act-idx="'+a.entryIdx+'" title="Показать/скрыть сцены">'+(collapsed?'&#9660;':'&#9650;')+'</button>' : '') +
+        '<button class="toc-row toc-act'+(isActive('act', a.entryIdx)?' active':'')+'" data-type="act" data-idx="'+a.entryIdx+'">'+t('Акт {n}', {n: escHtml(a.number)})+(a.title?': '+escHtml(a.title):'')+'</button>' +
+        (actScenes.length ? '<button class="toc-act-collapse" data-act-idx="'+a.entryIdx+'" title="'+escAttr(t('Показать/скрыть сцены'))+'">'+(collapsed?'&#9660;':'&#9650;')+'</button>' : '') +
       '</div>';
       actScenes.forEach(function(s){
-        html += '<button class="toc-row toc-scene'+(isActive('scene', s.entryIdx)?' active':'')+(collapsed?' hidden':'')+'" data-type="scene" data-idx="'+s.entryIdx+'">Сцена '+escHtml(s.number)+(s.title?': '+escHtml(s.title):'')+'</button>';
+        html += '<button class="toc-row toc-scene'+(isActive('scene', s.entryIdx)?' active':'')+(collapsed?' hidden':'')+'" data-type="scene" data-idx="'+s.entryIdx+'">'+t('Сцена {n}', {n: escHtml(s.number)})+(s.title?': '+escHtml(s.title):'')+'</button>';
       });
     });
 
     rootScenes.forEach(function(s){
-      html += '<button class="toc-row toc-scene'+(isActive('scene', s.entryIdx)?' active':'')+'" data-type="scene" data-idx="'+s.entryIdx+'">Сцена '+escHtml(s.number)+(s.title?': '+escHtml(s.title):'')+'</button>';
+      html += '<button class="toc-row toc-scene'+(isActive('scene', s.entryIdx)?' active':'')+'" data-type="scene" data-idx="'+s.entryIdx+'">'+t('Сцена {n}', {n: escHtml(s.number)})+(s.title?': '+escHtml(s.title):'')+'</button>';
     });
 
     app.innerHTML =
       '<div class="toc-wrap">' +
         '<div class="toc-header">' +
           '<button class="icon-btn" id="tocBack">&#8592;</button>' +
-          '<div class="eyebrow toc-title">'+escHtml(state.title || 'Что репетируем')+'</div>' +
-          '<button class="toc-switch" id="tocLibrary">Все пьесы</button>' +
+          '<div class="eyebrow toc-title">'+escHtml(state.title || t('Что репетируем'))+'</div>' +
+          '<button class="toc-switch" id="tocLibrary">'+t('Все пьесы')+'</button>' +
         '</div>' +
         '<label class="toc-strict-toggle">' +
           '<input type="checkbox" id="strictSceneCheckbox"'+(state.strictScene?' checked':'')+'>' +
-          '<span>Только текст сцены</span>' +
+          '<span>'+t('Только текст сцены')+'</span>' +
         '</label>' +
         '<div class="toc-list">'+html+'</div>' +
       '</div>';
@@ -2842,9 +3299,36 @@
     });
   }
 
+  // ---------------- Выбор языка при первом запуске ----------------
+  var pendingTroupeInit = false;
+  function renderLangPicker(){
+    var guess = guessLang();
+    var order = [guess].concat(LANGS.map(function(l){ return l.id; }).filter(function(id){ return id !== guess; }));
+    app.innerHTML =
+      '<div class="upload-wrap">' +
+        '<div>' +
+          '<div class="eyebrow">Язык · Language · Idioma</div>' +
+          '<div class="marquee">Off<br><span>book</span></div>' +
+        '</div>' +
+        '<div class="lang-pick">' + order.map(function(id, i){
+          var l = LANGS.filter(function(x){ return x.id === id; })[0];
+          return '<button class="btn'+(i ? ' ghost' : '')+'" data-lang="'+l.id+'" lang="'+l.id+'">'+l.name+'</button>';
+        }).join('') + '</div>' +
+        '<div class="sub">Язык можно поменять в настройках · You can change it in settings · Puedes cambiarlo en los ajustes</div>' +
+      '</div>';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-lang]'), function(b){
+      b.addEventListener('click', function(){
+        setLang(b.getAttribute('data-lang'));
+        render();
+        if(pendingTroupeInit){ pendingTroupeInit = false; initTroupe(); }
+      });
+    });
+  }
+
   // ---------------- Router ----------------
   function render(){
     applyTheme();
+    if(!langChosen){ renderLangPicker(); return; }
     if(!state.playId && (state.screen === 'read' || state.screen === 'role' || state.screen === 'toc')){
       state.screen = state.library.length ? 'library' : 'upload';
     }
@@ -2856,7 +3340,7 @@
   }
 
   loadPersisted();
-  initTroupe();
+  if(langChosen) initTroupe(); else pendingTroupeInit = true;
 })();
 </script>
 </body>
