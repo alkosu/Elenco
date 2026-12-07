@@ -2,14 +2,14 @@
 <!--
   Страница о приложении (домашняя страница для Google OAuth Branding).
   Работает без JavaScript и без входа. Само приложение — в папке app/.
-  Разделы на трёх языках: испанский (#es), английский (#en), русский (#ru).
+  Разделы на трёх языках: английский (#en), испанский (#es), русский (#ru). Английский первым — его читает проверка Google.
 -->
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-site-verification" content="icxZubXDPTK43mIuQShE2cTCdNU1JkKcgg2vXjLh4bI" />
-<title>Elenco · Aprende tu papel y ensaya con tu compañía</title>
+<title>Elenco</title>
 <meta name="description" content="Elenco is a free web app for actors and theatre companies to learn their lines and share notes on a script. Elenco es una aplicación gratuita para aprender tu papel y ensayar con tu compañía.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,7 +38,7 @@
 
   .hero{padding:44px 0 36px; text-align:center; color:var(--on-stage);}
   .brand{font-family:'Oswald', sans-serif; font-weight:700; font-size:clamp(56px, 16vw, 96px); line-height:1; letter-spacing:.06em; color:var(--amber); margin:0;}
-  .tagline{font-size:clamp(18px, 4.6vw, 22px); margin:14px auto 0; max-width:30ch; line-height:1.4;}
+  .tagline{font-size:clamp(18px, 4.6vw, 22px); margin:14px auto 0; max-width:34ch; line-height:1.4;}
   .tagline span{display:block; color:var(--on-stage-dim); font-size:.8em; margin-top:2px;}
   .cta{display:inline-block; margin-top:28px; background:var(--amber); color:#20160a; font-family:'Oswald', sans-serif; font-weight:600; letter-spacing:.06em; text-transform:uppercase; text-decoration:none; padding:14px 28px; border-radius:4px; font-size:17px;}
   .cta:hover{filter:brightness(1.08);}
@@ -67,24 +67,51 @@
 </head>
 <body>
 <main>
-<nav class="lang" aria-label="Idioma · Language · Язык"><a href="#es">Español</a><a href="#en">English</a><a href="#ru">Русский</a></nav>
+<nav class="lang" aria-label="Language · Idioma · Язык"><a href="#en">English</a><a href="#es">Español</a><a href="#ru">Русский</a></nav>
 
 <header class="hero">
   <h1 class="brand">Elenco</h1>
-  <p class="tagline" lang="es">Aprende tu papel y ensaya con tu compañía.
-    <span lang="en">Learn your lines and rehearse with your cast.</span>
+  <p class="tagline">Elenco is a free web app that helps actors learn their lines and rehearse with their theatre company.
+    <span lang="es">Aprende tu papel y ensaya con tu compañía.</span>
     <span lang="ru">Учи роль и репетируй вместе с труппой.</span></p>
-  <a class="cta" href="app/">Abrir · Open · Открыть</a>
-  <div class="meta-line">Gratis · Free · Бесплатно</div>
+  <a class="cta" href="app/">Open Elenco</a>
+  <div class="meta-line">Free · No account needed · Gratis · Бесплатно</div>
 
   <div class="scene" aria-hidden="true">
-    <p><span class="who">IVÁN</span><br>¿Has venido hoy?</p>
-    <p class="mine"><span class="who">MARÍA</span><br><span class="hidden"></span></p>
-    <p><span class="who">IVÁN</span><br>Qué raro, <span class="note">pausa</span> no te he visto.</p>
+    <p><span class="who">JOHN</span><br>Did you come by today?</p>
+    <p class="mine"><span class="who">MARY</span><br><span class="hidden"></span></p>
+    <p><span class="who">JOHN</span><br>Strange, <span class="note">pause</span> I didn't see you.</p>
   </div>
 </header>
 
 <div class="doc">
+
+<section class="lang-block" id="en" lang="en">
+<h2>What Elenco is for</h2>
+<p>Elenco is a free web app for actors and theatre companies. You load the text of a play or screenplay, pick your role and run your lines: the app hides your lines so you say them from memory and shows the rest of the cast's lines. It works in the browser on your phone or computer, with nothing to install and no account to create.</p>
+
+<h3>What you can do</h3>
+<ul>
+  <li><b>Rehearse your role</b> in several modes: line by line, only your lines, with a hint or with the first word.</li>
+  <li><b>Annotate the script:</b> long-press a word to add a note about delivery, pauses or blocking.</li>
+  <li><b>Import</b> plays and screenplays from TXT, Word (.docx), PDF, Final Draft (.fdx) and Fountain.</li>
+  <li><b>Keep several plays</b> on the same device, each with your role and progress.</li>
+  <li>Use it in <b>Spanish, English or Russian</b>.</li>
+</ul>
+
+<h3>Rehearsing with your company (optional)</h3>
+<ol>
+  <li>The director loads the script and signs in with Google. Elenco creates a spreadsheet in their Google Drive holding the script.</li>
+  <li>They share the invitation link in the company chat.</li>
+  <li>Everyone sees the same script and the shared comments and can add their own. Private comments stay on your device only.</li>
+</ol>
+
+<h3>How Elenco uses your Google account</h3>
+<p>Only for working together with your company, and only if you choose to: the rest of the app works without signing in. Elenco requests access only to files it creates or that you select (the <code>drive.file</code> scope), that is, the company spreadsheet. It cannot see the rest of your Drive, your email or your contacts. Elenco has no server of its own: scripts and comments are stored in your browser and in the company spreadsheet.</p>
+<p>Elenco never sells or shares Google user data, does not use it for advertising, and does not use Google APIs or Google user data for artificial intelligence, machine learning or generating images of any kind. Elenco has no AI features. See the <a href="privacy.html#en">Privacy Policy</a> for details.</p>
+
+<div class="links"><a href="app/">Open the app</a><a href="privacy.html#en">Privacy Policy</a><a href="terms.html#en">Terms of Service</a></div>
+</section>
 
 <section class="lang-block" id="es" lang="es">
 <h2>Qué es Elenco</h2>
@@ -108,34 +135,9 @@
 
 <h3>Cómo usa Elenco tu cuenta de Google</h3>
 <p>Solo para el trabajo en común con la compañía, y solo si tú lo eliges: el resto de la aplicación funciona sin iniciar sesión. Elenco pide únicamente acceso a los archivos que crea o que tú seleccionas (permiso <code>drive.file</code>), es decir, a la hoja de la compañía. No ve el resto de tu Drive, tu correo ni tus contactos. Elenco no tiene servidor propio: los textos y comentarios se guardan en tu navegador y en la hoja de la compañía.</p>
+<p>Elenco no vende ni comparte datos de usuario de Google, no los usa con fines publicitarios y no usa las API ni los datos de Google para inteligencia artificial, aprendizaje automático ni para generar imágenes de ningún tipo. Elenco no tiene funciones de IA.</p>
 
 <div class="links"><a href="app/">Abrir la aplicación</a><a href="privacy.html#es">Política de privacidad</a><a href="terms.html#es">Condiciones de uso</a></div>
-</section>
-
-<section class="lang-block" id="en" lang="en">
-<h2>What Elenco is</h2>
-<p>Elenco is a free web app for actors and theatre companies. You load the text of a play or screenplay, pick your role and run your lines: the app hides your lines so you say them from memory and shows the rest of the cast's lines. It works in the browser on your phone or computer, with nothing to install and no account to create.</p>
-
-<h3>What you can do</h3>
-<ul>
-  <li><b>Rehearse your role</b> in several modes: line by line, only your lines, with a hint or with the first word.</li>
-  <li><b>Annotate the script:</b> long-press a word to add a note about delivery, pauses or blocking.</li>
-  <li><b>Import</b> plays and screenplays from TXT, Word (.docx), PDF, Final Draft (.fdx) and Fountain.</li>
-  <li><b>Keep several plays</b> on the same device, each with your role and progress.</li>
-  <li>Use it in <b>Spanish, English or Russian</b>.</li>
-</ul>
-
-<h3>Rehearsing with your company (optional)</h3>
-<ol>
-  <li>The director loads the script and signs in with Google. Elenco creates a spreadsheet in their Google Drive holding the script.</li>
-  <li>They share the invitation link in the company chat.</li>
-  <li>Everyone sees the same script and the shared comments and can add their own. Private comments stay on your device only.</li>
-</ol>
-
-<h3>How Elenco uses your Google account</h3>
-<p>Only for working together with your company, and only if you choose to: the rest of the app works without signing in. Elenco requests access only to files it creates or that you select (the <code>drive.file</code> scope), that is, the company spreadsheet. It cannot see the rest of your Drive, your email or your contacts. Elenco has no server of its own: scripts and comments are stored in your browser and in the company spreadsheet.</p>
-
-<div class="links"><a href="app/">Open the app</a><a href="privacy.html#en">Privacy Policy</a><a href="terms.html#en">Terms of Service</a></div>
 </section>
 
 <section class="lang-block" id="ru" lang="ru">
@@ -160,6 +162,7 @@
 
 <h3>Как Elenco использует ваш Google-аккаунт</h3>
 <p>Только для совместной работы с труппой и только если вы этого хотите: остальное приложение работает без входа. Elenco запрашивает доступ лишь к файлам, которые оно создало или которые вы выбрали сами (доступ <code>drive.file</code>), то есть к таблице труппы. Остальной Диск, почту и контакты оно не видит. Своего сервера у Elenco нет: тексты и комментарии хранятся в вашем браузере и в таблице труппы.</p>
+<p>Elenco не продаёт и не передаёт данные пользователей Google, не использует их для рекламы и не использует API и данные Google для искусственного интеллекта, машинного обучения или создания каких-либо изображений. Функций ИИ в Elenco нет.</p>
 
 <div class="links"><a href="app/">Открыть приложение</a><a href="privacy.html#ru">Политика конфиденциальности</a><a href="terms.html#ru">Условия использования</a></div>
 </section>
@@ -167,9 +170,9 @@
 </div>
 
 <footer>
-  Elenco · Aleksei Kosulin · <a href="mailto:alkosu.es@gmail.com">alkosu.es@gmail.com</a><br>
-  <a href="privacy.html">Política de privacidad · Privacy Policy · Политика конфиденциальности</a><br>
-  <a href="terms.html">Condiciones de uso · Terms of Service · Условия использования</a>
+  Elenco · Developer: Aleksei Kosulin · <a href="mailto:alkosu.es@gmail.com">alkosu.es@gmail.com</a><br>
+  <a href="privacy.html">Privacy Policy · Política de privacidad · Политика конфиденциальности</a><br>
+  <a href="terms.html">Terms of Service · Condiciones de uso · Условия использования</a>
 </footer>
 </main>
 </body>
