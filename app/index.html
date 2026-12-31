@@ -171,6 +171,7 @@
   .legal-links, .legal-inline{display:flex; flex-wrap:wrap; justify-content:center; gap:4px 10px; font-size:12px; color:#8d8474;}
   .legal-links a, .legal-inline a{color:#a89f8f; text-decoration:underline; text-underline-offset:2px;}
   .legal-links a:hover, .legal-inline a:hover{color:var(--amber);}
+  .legal-links a.guide-link{color:var(--amber); font-weight:600;}
   .settings-panel .legal-links{justify-content:flex-start; padding-top:8px; border-top:1px solid #2a2419;}
   .legal-inline{display:block; font-size:12px; line-height:1.5;}
 
@@ -266,7 +267,8 @@
   // Пустая строка — ссылка не показывается.
   var LEGAL = {
     PRIVACY_URL: '../privacy.html',
-    TERMS_URL: '../terms.html'
+    TERMS_URL: '../terms.html',
+    GUIDE_URL: '../guide.html'   // визуальная инструкция на трёх языках
   };
 
 
@@ -340,6 +342,7 @@
       "Комментарий к этому месту": "Comment on this spot",
       "Комментарий сохранён на устройстве. Чтобы его увидела труппа, нажмите ☁ и войдите через Google": "Comment saved on this device. To share it with your company, tap ☁ and sign in with Google",
       "Конфиденциальность": "Privacy",
+      "Как пользоваться": "How to use",
       "Мои пьесы": "My plays",
       "Мои пьесы ({n})": "My plays ({n})",
       "Моя пьеса": "My play",
@@ -504,6 +507,7 @@
       "Комментарий": "Comentario",
       "Комментарий к этому месту": "Comentario sobre este punto",
       "Комментарий сохранён на устройстве. Чтобы его увидела труппа, нажмите ☁ и войдите через Google": "Comentario guardado en el dispositivo. Para que lo vea la compañía, pulsa ☁ e inicia sesión con Google",
+      "Как пользоваться": "Cómo se usa",
       "Конфиденциальность": "Privacidad",
       "Мои пьесы": "Mis obras",
       "Мои пьесы ({n})": "Mis obras ({n})",
@@ -684,6 +688,7 @@
 
   function legalLinksHtml(cls){
     var a = [];
+    if(LEGAL.GUIDE_URL) a.push('<a class="guide-link" href="'+escAttr(legalUrl(LEGAL.GUIDE_URL))+'" target="_blank" rel="noopener">'+t('Как пользоваться')+'</a>');
     if(LEGAL.PRIVACY_URL) a.push('<a href="'+escAttr(legalUrl(LEGAL.PRIVACY_URL))+'" target="_blank" rel="noopener">'+t('Конфиденциальность')+'</a>');
     if(LEGAL.TERMS_URL) a.push('<a href="'+escAttr(legalUrl(LEGAL.TERMS_URL))+'" target="_blank" rel="noopener">'+t('Условия использования')+'</a>');
     return a.length ? '<div class="'+(cls || 'legal-links')+'">'+a.join('<span aria-hidden="true">·</span>')+'</div>' : '';

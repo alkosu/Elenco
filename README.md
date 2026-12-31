@@ -7,6 +7,7 @@
 | `index.html` | публичная страница о приложении (домашняя страница для Google, без входа и без JavaScript) |
 | `app/index.html` | само приложение — один файл |
 | `privacy.html`, `terms.html` | политика конфиденциальности и условия использования (es, en, ru) |
+| `guide.html` | визуальная инструкция на трёх языках (en, es, ru); собирается скриптом `tools/guide/gen_guide.py` |
 
 Сайт: `https://alkosu.github.io/Elenco/` — страница о приложении, `https://alkosu.github.io/Elenco/app/` — приложение.
 
