@@ -278,7 +278,7 @@ JOHN. Did you come by today?</pre>
   ('modes', 'Five ways to rehearse', None, 'modes'),
   ('contents', 'Rehearse one scene at a time', '''<p>Tap <b>&#9776;</b> to open the contents. Pick an act or a scene and Elenco shows only that part; the progress bar counts your lines in it. “Full text” brings the whole play back.</p>
 <p>Acts and scenes are found automatically from headings such as “ACT 1” or “SCENE 2”, and from INT./EXT. scene headings in screenplays.</p>''', 'toc'),
-  ('comments', 'Notes in the script', '''<p><b>Long-press a word</b> <span class="pin">1</span> and write a note about delivery, a pause or blocking. It appears in the text right where you pressed, in blue italics. Tap a note to edit or delete it.</p>
+  ('comments', 'Notes in the script', '''<p><b>Long-press a word</b> <span class="pin">1</span> and write a note about delivery, a pause or blocking. It appears in the text right where you pressed, in blue italics. Tap a note to edit or delete it. The <b>&#9998;</b> button at the top hides all notes and shows them again.</p>
 <p>When you rehearse with your company, choose who sees the note <span class="pin">2</span>: <b>Everyone</b> shares it with the whole company, <b>Only me</b> keeps it on your device (marked with a lock).</p>
 <p>Settings → <b>Export text with comments</b> downloads the script with your notes as a text file. In it, each note is written as <code>*/ note /*</code>.</p>''', 'comment'),
   ('plays', 'Several plays', '''<p>Settings → <b>My plays</b> lists every play on this device. Each one keeps its own role, progress and notes, so you can switch between productions.</p>
@@ -345,7 +345,7 @@ JUAN. ¿Has pasado hoy por aquí?</pre>
   ('modes', 'Cinco formas de ensayar', None, 'modes'),
   ('contents', 'Ensaya escena a escena', '''<p>Toca <b>&#9776;</b> para abrir el índice. Elige un acto o una escena y Elenco muestra solo esa parte; la barra de progreso cuenta tus réplicas en ella. «Texto completo» vuelve a mostrar toda la obra.</p>
 <p>Los actos y escenas se detectan solos a partir de títulos como «ACTO 1» o «ESCENA 2», y de los encabezados INT./EXT. de los guiones.</p>''', 'toc'),
-  ('comments', 'Notas en el texto', '''<p><b>Mantén pulsada una palabra</b> <span class="pin">1</span> y escribe una nota sobre la entonación, una pausa o el movimiento. Aparece en el texto justo donde pulsaste, en cursiva azul. Toca una nota para editarla o borrarla.</p>
+  ('comments', 'Notas en el texto', '''<p><b>Mantén pulsada una palabra</b> <span class="pin">1</span> y escribe una nota sobre la entonación, una pausa o el movimiento. Aparece en el texto justo donde pulsaste, en cursiva azul. Toca una nota para editarla o borrarla. El botón <b>&#9998;</b> de arriba oculta todas las notas y las vuelve a mostrar.</p>
 <p>Cuando ensayas con tu compañía, elige quién ve la nota <span class="pin">2</span>: <b>Todos</b> la comparte con toda la compañía, <b>Solo yo</b> la guarda en tu dispositivo (marcada con un candado).</p>
 <p>Ajustes → <b>Exportar texto con comentarios</b> descarga el texto con tus notas como archivo de texto. En él, cada nota aparece como <code>*/ nota /*</code>.</p>''', 'comment'),
   ('plays', 'Varias obras', '''<p>Ajustes → <b>Mis obras</b> muestra todas las obras de este dispositivo. Cada una guarda su papel, su progreso y sus notas, así que puedes pasar de un montaje a otro.</p>
@@ -412,7 +412,7 @@ T['ru'] = dict(
   ('modes', 'Пять режимов репетиции', None, 'modes'),
   ('contents', 'Репетируйте по сценам', '''<p>Нажмите <b>&#9776;</b>, чтобы открыть оглавление. Выберите акт или сцену, и Elenco покажет только эту часть; прогресс считается по вашим репликам в ней. «Весь текст» возвращает пьесу целиком.</p>
 <p>Акты и сцены находятся сами по заголовкам вроде «АКТ 1» или «СЦЕНА 2», а в сценариях по заголовкам сцен ИНТ./НАТ. и INT./EXT.</p>''', 'toc'),
-  ('comments', 'Заметки в тексте', '''<p><b>Долгое нажатие на слово</b> <span class="pin">1</span> открывает поле для заметки: интонация, пауза, мизансцена. Заметка появляется в тексте ровно там, где вы нажали, синим курсивом. Нажатие на заметку — изменить или удалить её.</p>
+  ('comments', 'Заметки в тексте', '''<p><b>Долгое нажатие на слово</b> <span class="pin">1</span> открывает поле для заметки: интонация, пауза, мизансцена. Заметка появляется в тексте ровно там, где вы нажали, синим курсивом. Нажатие на заметку — изменить или удалить её. Кнопка <b>&#9998;</b> вверху прячет все заметки и показывает их снова.</p>
 <p>Когда вы репетируете с труппой, выберите, кто видит заметку <span class="pin">2</span>: <b>Видят все</b> — вся труппа, <b>Только мне</b> — хранится только на вашем устройстве (с замочком).</p>
 <p>Настройки → <b>Выгрузить текст с комментариями</b> скачивает текст с вашими заметками в текстовом файле. В нём каждая заметка записана как <code>*/ заметка /*</code>.</p>''', 'comment'),
   ('plays', 'Несколько пьес', '''<p>Настройки → <b>Мои пьесы</b> — список всех пьес на этом устройстве. У каждой своя роль, прогресс и заметки, так что можно переключаться между постановками.</p>

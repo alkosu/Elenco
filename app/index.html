@@ -174,6 +174,17 @@
   .legal-links a:hover, .legal-inline a:hover{color:var(--amber);}
   .legal-links a.guide-link{color:var(--amber); font-weight:600;}
   .settings-panel .legal-links{justify-content:flex-start; padding-top:8px; border-top:1px solid #2a2419;}
+  /* В настройках весь текст одного размера — как подписи «Размер текста», «Язык», «Ночной режим» */
+  .settings-panel .settings-label, .settings-panel .settings-link, .settings-panel .stepper-val,
+  .settings-panel .lang-seg button, .settings-panel .settings-note, .settings-panel .legal-links{font-size:15px;}
+  .settings-panel .settings-note{line-height:1.45;}
+  .settings-panel .settings-link{text-align:left;}
+  .settings-panel .stepper-btn{width:32px; height:32px; font-size:18px;}
+  /* Скрытие комментариев на странице */
+  body.hide-cmts .page .cmt{display:none;}
+  .cmt-toggle{position:relative; font-size:15px;}
+  .cmt-toggle.off{color:#8d8474;}
+  .cmt-toggle.off::after{content:''; position:absolute; left:4px; right:4px; top:50%; height:2px; background:var(--amber); transform:rotate(-40deg); border-radius:1px;}
   .legal-inline{display:block; font-size:12px; line-height:1.5;}
 
   /* ---------- Выбор языка ---------- */
@@ -344,6 +355,10 @@
       "Комментарий сохранён на устройстве. Чтобы его увидела труппа, нажмите ☁ и войдите через Google": "Comment saved on this device. To share it with your company, tap ☁ and sign in with Google",
       "Конфиденциальность": "Privacy",
       "Как пользоваться": "How to use",
+      "Скрыть комментарии": "Hide comments",
+      "Показать комментарии": "Show comments",
+      "Комментарии скрыты": "Comments hidden",
+      "Комментарии показаны": "Comments shown",
       "Мои пьесы": "My plays",
       "Мои пьесы ({n})": "My plays ({n})",
       "Моя пьеса": "My play",
@@ -509,6 +524,10 @@
       "Комментарий к этому месту": "Comentario sobre este punto",
       "Комментарий сохранён на устройстве. Чтобы его увидела труппа, нажмите ☁ и войдите через Google": "Comentario guardado en el dispositivo. Para que lo vea la compañía, pulsa ☁ e inicia sesión con Google",
       "Как пользоваться": "Cómo se usa",
+      "Скрыть комментарии": "Ocultar comentarios",
+      "Показать комментарии": "Mostrar comentarios",
+      "Комментарии скрыты": "Comentarios ocultos",
+      "Комментарии показаны": "Comentarios visibles",
       "Конфиденциальность": "Privacidad",
       "Мои пьесы": "Mis obras",
       "Мои пьесы ({n})": "Mis obras ({n})",
@@ -708,6 +727,7 @@
     pointer: 0,               // reveal pointer (meaning depends on mode)
     fontScale: 1,             // 1.0 – 1.5, step 0.1
     nightMode: false,         // dark-gray reading page instead of warm paper
+    hideComments: false,      // скрыть комментарии в тексте (кнопка ✎ на верхней панели)
     settingsOpen: false,       // transient UI state, not persisted
     modeMenuOpen: false,        // выпадающее меню выбора режима (transient, не сохраняется)
     tocCollapsedActs: {},       // {actEntryIdx: true} — какие акты свёрнуты в оглавлении (session-only)
@@ -1021,6 +1041,7 @@
     if(!tr && scope === 'shared') scope = 'local';
     var queued = false;
     function addNew(){
+      if(state.hideComments){ state.hideComments = false; applyTheme(); }
       if(scope === 'shared'){
         var c = {id: uid(), off: off, text: text, scope: 'shared', author: user.name, role: state.myRole || '',
                  authorId: user.id, ts: new Date().toISOString(), pending: true};
@@ -2635,7 +2656,7 @@
   // Uses localStorage so the script survives page reloads even when this
   // file is opened directly in a browser (not only inside Claude).
   function persist(){
-    writeJSON(STORAGE_KEY, {fontScale: state.fontScale, nightMode: state.nightMode, strictScene: state.strictScene, currentPlay: state.playId || null});
+    writeJSON(STORAGE_KEY, {fontScale: state.fontScale, nightMode: state.nightMode, hideComments: !!state.hideComments, strictScene: state.strictScene, currentPlay: state.playId || null});
     if(!state.playId) return;
     writeJSON(PLAY_PREFIX + state.playId, playSnapshot());
     var meta = playMeta(), i = indexOfPlay(state.playId);
@@ -2647,6 +2668,7 @@
     var data = readJSON(STORAGE_KEY) || {};
     state.fontScale = data.fontScale || 1;
     state.nightMode = !!data.nightMode;
+    state.hideComments = !!data.hideComments;
     state.strictScene = !!data.strictScene;
     state.library = (readJSON(LIB_KEY) || []).filter(function(m){ return m && m.id; });
     if(data.scriptText){
@@ -2802,6 +2824,25 @@
     updateSettingsPanel();
   }
 
+  // Кнопка ✎ на верхней панели: спрятать / показать комментарии в тексте
+  function cmtToggleHtml(){
+    if(!(state.comments || []).length) return '';
+    var off = !!state.hideComments;
+    return '<button class="icon-btn cmt-toggle'+(off ? ' off' : '')+'" id="cmtToggleBtn" aria-pressed="'+(off ? 'true' : 'false')+'" title="'+escAttr(off ? t('Показать комментарии') : t('Скрыть комментарии'))+'">&#9998;&#xFE0E;</button>';
+  }
+  function toggleComments(){
+    state.hideComments = !state.hideComments;
+    persist();
+    applyTheme();
+    var b = document.getElementById('cmtToggleBtn');
+    if(b){
+      b.classList.toggle('off', state.hideComments);
+      b.setAttribute('aria-pressed', state.hideComments ? 'true' : 'false');
+      b.title = state.hideComments ? t('Показать комментарии') : t('Скрыть комментарии');
+    }
+    toast(state.hideComments ? t('Комментарии скрыты') : t('Комментарии показаны'));
+  }
+
   function toggleNightMode(){
     state.nightMode = !state.nightMode;
     persist();
@@ -2842,6 +2883,7 @@
   // Применяет тему/масштаб шрифта без полной перерисовки экрана
   function applyTheme(){
     document.body.classList.toggle('night', !!state.nightMode);
+    document.body.classList.toggle('hide-cmts', !!state.hideComments);
     document.body.classList.toggle('screenplay', state.kind === 'screenplay');
     document.body.style.setProperty('--scale', state.fontScale);
   }
@@ -2970,6 +3012,7 @@
         '<button class="mode-trigger-btn" id="modeMenuToggle" style="margin-right:auto;">'+
           (state.modeMenuOpen ? '&#9650; ' : '&#9660; ') + escHtml(currentModeLabel) +
         '</button>' +
+        cmtToggleHtml() +
         (state.troupe ? '<button class="icon-btn sync-btn" id="syncBtn"></button>' : '') +
         '<button class="icon-btn" id="settingsBtn" title="'+escAttr(t('Настройки'))+'" style="font-size:22px;">&#9881;</button>' +
         (state.modeMenuOpen ? renderModeMenu() : '') +
@@ -2981,6 +3024,8 @@
 
     document.getElementById('roleTagBtn').addEventListener('click', changeRole);
     document.getElementById('settingsBtn').addEventListener('click', function(ev){ ev.stopPropagation(); toggleSettings(); });
+    var cmtBtn = document.getElementById('cmtToggleBtn');
+    if(cmtBtn) cmtBtn.addEventListener('click', function(ev){ ev.stopPropagation(); toggleComments(); });
     document.getElementById('modeMenuToggle').addEventListener('click', function(ev){ ev.stopPropagation(); toggleModeMenu(); });
     if(state.settingsOpen) wireSettingsPanel();
     if(state.modeMenuOpen) wireModeMenu();
@@ -3158,9 +3203,27 @@
     return '<div class="direction t-'+e.type+'" data-entry="'+e.idx+'">'+annotatedHtml(e)+'</div>';
   }
 
+  // Кнопка ✎ появляется с первым комментарием и пропадает, когда их не осталось
+  function syncCmtToggle(){
+    var bar = document.querySelector('.topbar');
+    if(!bar || state.screen !== 'read') return;
+    var btn = document.getElementById('cmtToggleBtn');
+    var need = (state.comments || []).length > 0;
+    if(need && !btn){
+      var tmp = document.createElement('div'); tmp.innerHTML = cmtToggleHtml();
+      btn = tmp.firstChild;
+      bar.insertBefore(btn, document.getElementById('syncBtn') || document.getElementById('settingsBtn'));
+      btn.addEventListener('click', function(ev){ ev.stopPropagation(); toggleComments(); });
+    } else if(!need && btn){
+      btn.parentNode.removeChild(btn);
+      if(state.hideComments){ state.hideComments = false; persist(); applyTheme(); }
+    }
+  }
+
   function renderPageContent(){
     var pageEl = document.getElementById('pageArea');
     if(!pageEl) return;
+    syncCmtToggle();
     var html = '';
     var entries = state.viewEntries || [];
 
