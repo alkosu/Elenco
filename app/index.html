@@ -1265,6 +1265,7 @@
   var USER_KEY = 'role-memorizer-user';
   var TOKEN_KEY = 'role-memorizer-token';
   var SCOPE_KEY = 'role-memorizer-scope';
+  var ACCOUNT_KEY = 'role-memorizer-gaccount';   // адрес Google-аккаунта: только подсказка Google, чтобы не выбирать аккаунт каждый раз
   var SHEET_CMT = 'Комментарии', SHEET_PLAY = 'Пьеса', SHEET_INFO = 'Инфо';
   var CMT_HEADER = ['id', 'действие', 'позиция', 'место в тексте', 'комментарий', 'автор', 'роль', 'id автора', 'время'];
   var CHUNK = 30000;
@@ -1303,11 +1304,26 @@
   }
 
   var tokenClient = null, tokenCb = null, pickerLoaded = false;
+  // Ключ доступа Google живёт не больше часа. Храним его в localStorage, а не в sessionStorage,
+  // чтобы после перезапуска приложения (PWA, Android) не входить заново, пока ключ действует.
   var token = (function(){
-    try{ var t = JSON.parse(sessionStorage.getItem(TOKEN_KEY) || 'null'); if(t && t.exp > Date.now()) return t; }catch(e){}
-    return null;
+    var t = null;
+    try{ t = JSON.parse(localStorage.getItem(TOKEN_KEY) || sessionStorage.getItem(TOKEN_KEY) || 'null'); }catch(e){}
+    try{ sessionStorage.removeItem(TOKEN_KEY); }catch(e){}
+    return (t && t.exp > Date.now()) ? t : null;
   })();
   function tokenValid(){ return !!(token && token.exp > Date.now()); }
+  function saveToken(){ try{ if(token) localStorage.setItem(TOKEN_KEY, JSON.stringify(token)); else localStorage.removeItem(TOKEN_KEY); }catch(e){} }
+  function dropToken(){ token = null; saveToken(); }
+  function account(){ try{ return localStorage.getItem(ACCOUNT_KEY) || ''; }catch(e){ return ''; } }
+  // Узнаём, под каким аккаунтом вошли (Drive API about, в рамках того же доступа drive.file).
+  // Адрес остаётся на устройстве и передаётся только самому Google как login_hint:
+  // тогда при следующем входе окно Google не просит выбрать аккаунт и закрывается само.
+  function rememberAccount(){
+    api('https://www.googleapis.com/drive/v3/about?fields=user(emailAddress)', {auth: 'token'})
+      .then(function(j){ var e = j && j.user && j.user.emailAddress; if(e){ try{ localStorage.setItem(ACCOUNT_KEY, e); }catch(x){} } })
+      .catch(function(){});
+  }
 
   function preloadGoogle(){
     if(!cloudReady()) return;
@@ -1321,7 +1337,8 @@
             var cb = tokenCb; tokenCb = null;
             if(resp && resp.access_token){
               token = {v: resp.access_token, exp: Date.now() + ((parseInt(resp.expires_in, 10) || 3600) - 60) * 1000};
-              try{ sessionStorage.setItem(TOKEN_KEY, JSON.stringify(token)); }catch(e){}
+              saveToken();
+              rememberAccount();
               if(cb) cb(null);
             } else if(cb) cb(resp || {error: 'no_token'});
           },
@@ -1341,7 +1358,10 @@
     if(tokenValid()){ cb(null); return; }
     if(!tokenClient){ preloadGoogle(); toast(t('Подключаюсь к Google — нажмите ещё раз через пару секунд')); return; }
     tokenCb = cb;
-    tokenClient.requestAccessToken({prompt: ''});
+    var opts = {prompt: ''};
+    var acc = account();
+    if(acc) opts.login_hint = acc;
+    tokenClient.requestAccessToken(opts);
   }
 
   // Однократное подтверждение доступа к таблице труппы (особенность доступа drive.file)
@@ -1397,10 +1417,11 @@
     if(opts.body) headers['Content-Type'] = 'application/json';
     return fetch(u, {method: opts.method || 'GET', headers: headers, body: opts.body ? JSON.stringify(opts.body) : undefined})
       .then(function(r){
-        return r.text().then(function(t){
+        return r.text().then(function(txt){
           var j = null;
-          try{ j = t ? JSON.parse(t) : {}; }catch(e){}
+          try{ j = txt ? JSON.parse(txt) : {}; }catch(e){}
           if(!r.ok){
+            if(r.status === 401 && opts.auth === 'token') dropToken();   // ключ отозван или истёк раньше срока
             var err = new Error((j && j.error && j.error.message) || t('Ошибка {n}', {n: r.status}));
             err.status = r.status;
             throw err;

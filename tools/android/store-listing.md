@@ -137,6 +137,7 @@ No, the app does not contain ads.
 | Files and docs (текст пьесы в общей таблице) | Да | Нет | Нет, по желанию | App functionality |
 | App activity → Other user-generated content (общие заметки) | Да | Нет | Нет, по желанию | App functionality |
 
+- Адрес Google-аккаунта приложение узнаёт после входа и хранит только на устройстве, отправляя его лишь обратно в Google как подсказку при следующем входе. Разработчику он не передаётся; если на ревью спросят — Personal info → Email address, «не собирается» (on-device only), см. раздел Google user data в политике.
 - Data is encrypted in transit: **Yes** (HTTPS к Google API).
 - Users can request data deletion: **Yes** — свои заметки удаляются в приложении; создатель труппы может удалить таблицу на своём Диске; запрос на alkosu.es@gmail.com.
 - Учётные записи приложение не создаёт, поэтому требование об удалении аккаунта не применяется.

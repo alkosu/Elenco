@@ -48,7 +48,7 @@
 
 <section class="lang-block" id="en" lang="en">
 <h1>Privacy Policy</h1>
-<p class="meta">Elenco · effective 6 December 2026</p>
+<p class="meta">Elenco · effective 6 December 2026 · updated 31 December 2026</p>
 
 <p>Elenco is a free web app for learning roles and for a theatre company to work together on a script. It is developed and operated by Aleksei Kosulin, who can be reached at <a href="mailto:alkosu.es@gmail.com">alkosu.es@gmail.com</a>.</p>
 <p>In short: the app has no server or database of its own. The developer does not receive or see your scripts, comments or Google account data. Everything is stored either in your browser or in a Google Sheet in the Drive of the person who created the company.</p>
@@ -56,10 +56,10 @@
 <h2>Google user data</h2>
 <p>This section summarises how Elenco handles data received from Google APIs. It applies only if you choose to sign in with Google to work together with your company.</p>
 <ul>
-  <li><b>Data accessed.</b> Elenco requests one scope: <code>https://www.googleapis.com/auth/drive.file</code>. It gives access only to the company spreadsheet that Elenco creates in the creator's Google Drive, or that you select yourself in the Google Picker. Elenco does not request your name, email address, profile, contacts or any other Google account data, and cannot see any other files in your Drive.</li>
+  <li><b>Data accessed.</b> Elenco requests one scope: <code>https://www.googleapis.com/auth/drive.file</code>. It gives access only to the company spreadsheet that Elenco creates in the creator's Google Drive, or that you select yourself in the Google Picker. Elenco does not request your name, profile, contacts or any other Google account data, and cannot see any other files in your Drive. Within the same scope, Elenco asks Google Drive which account you signed in with (your email address) and keeps it only on your device, so that next time Google can sign you in without asking you to choose an account.</li>
   <li><b>Data usage.</b> The spreadsheet is used only to store and read the script text and the shared comments of your company (comment text, its position in the script, the name you typed, your role, a random author ID and a timestamp), so that every member sees the same script and comments. It is used for no other purpose.</li>
   <li><b>Data sharing.</b> Elenco does not sell, rent or transfer Google user data to anyone. It is not shared with third parties, not used for advertising, and not used to develop, improve or train artificial intelligence or machine learning models. Elenco does not use Google APIs or Google user data to generate images or any other AI content. Members of your company see the spreadsheet because the creator shares it with them.</li>
-  <li><b>Data storage and protection.</b> Elenco has no servers or databases of its own. Requests go directly from your browser to Google over HTTPS; the spreadsheet is stored and protected by Google in the creator's Google Drive. The temporary Google access token is kept only in your browser's session storage and expires within one hour. The developer has no access to your token or your spreadsheet.</li>
+  <li><b>Data storage and protection.</b> Elenco has no servers or databases of its own. Requests go directly from your browser to Google over HTTPS; the spreadsheet is stored and protected by Google in the creator's Google Drive. The temporary Google access token and the email address of the signed-in account are kept only in your browser's storage on your device; the token expires within one hour. The email address is sent only to Google, as a sign-in hint. The developer has no access to your token, your email address or your spreadsheet.</li>
   <li><b>Data retention and deletion.</b> The spreadsheet stays in the creator's Google Drive until the creator deletes it; deleting it removes the script and all shared comments. You can revoke Elenco's access at any time at <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">myaccount.google.com/permissions</a>; data stored in your browser is removed when you delete the play in the app or clear the site's data. To ask for help with deletion, write to <a href="mailto:alkosu.es@gmail.com">alkosu.es@gmail.com</a>.</li>
 </ul>
 
@@ -70,14 +70,15 @@
   <li>your comments, including private ones (“Only me”);</li>
   <li>the name you entered to sign your comments, and a random identifier used to recognize your comments;</li>
   <li>settings such as text size and night mode;</li>
-  <li>a temporary Google access token (until the tab is closed, for at most one hour).</li>
+  <li>a temporary Google access token (for at most one hour, so that you don’t have to sign in again after reopening the app);</li>
+  <li>the email address of the Google account you signed in with, used only as a sign-in hint for Google.</li>
 </ul>
 <p>Files you open (txt, docx, pdf, fdx, fountain) are parsed in your browser and are not sent anywhere unless you create a company. This data is not sent to the developer. You can delete it by removing the play in “My plays” or by clearing the site's data in your browser.</p>
 
 <h2>2. Working together through Google Drive</h2>
 <p>When you create or join a company, the app acts with Google on your behalf.</p>
 <ul>
-  <li><b>Sign in with Google.</b> The app requests only the <code>drive.file</code> scope: access to files the app created and files you explicitly select in Google's file picker. It has no access to other files in your Drive, your email, contacts or profile. The app does not receive your email address.</li>
+  <li><b>Sign in with Google.</b> The app requests only the <code>drive.file</code> scope: access to files the app created and files you explicitly select in Google's file picker. It has no access to other files in your Drive, your mail, contacts or profile. The app learns the email address of the account you signed in with only to pass it back to Google as a sign-in hint; it stays on your device and is not sent to the developer or anyone else.</li>
   <li><b>Creating a company.</b> A spreadsheet named “Elenco — play title” is created in the creator's Google Drive, holding the script text and technical information. It is shared as “Anyone with the link can edit”, so that members can add comments.</li>
   <li><b>Shared comments</b> (“Everyone sees”) are written to that spreadsheet: the comment text, its position in the script and the surrounding text, the name you entered, the role, a random author identifier and a timestamp. Anyone with the company link can see them.</li>
   <li><b>Editing or deleting</b> a shared comment adds a new marker row. The earlier row stays in the spreadsheet until the company creator removes it manually.</li>
@@ -118,7 +119,7 @@
 
 <section class="lang-block" id="es" lang="es">
 <h1>Política de privacidad</h1>
-<p class="meta">Elenco · vigente desde el 6 de diciembre de 2026</p>
+<p class="meta">Elenco · vigente desde el 6 de diciembre de 2026 · actualizada el 31 de diciembre de 2026</p>
 
 <p>Elenco es una aplicación web gratuita para aprender papeles y para que una compañía de teatro trabaje en común con el texto de una obra. La desarrolla y es responsable de ella Aleksei Kosulin, con quien puedes contactar en <a href="mailto:alkosu.es@gmail.com">alkosu.es@gmail.com</a>.</p>
 <p>En resumen: la aplicación no tiene servidor ni base de datos propios. El desarrollador no recibe ni ve tus textos, tus comentarios ni los datos de tu cuenta de Google. Todo se guarda en tu navegador o en una hoja de cálculo de Google en el Drive de la persona que creó la compañía.</p>
@@ -126,10 +127,10 @@
 <h2>Datos de usuario de Google</h2>
 <p>Este apartado resume cómo trata Elenco los datos recibidos de las API de Google. Solo se aplica si decides iniciar sesión con Google para trabajar con tu compañía.</p>
 <ul>
-  <li><b>Datos a los que accede.</b> Elenco solicita un único permiso: <code>https://www.googleapis.com/auth/drive.file</code>. Da acceso solo a la hoja de la compañía que Elenco crea en el Google Drive de quien la crea, o que tú seleccionas en el selector de Google. Elenco no solicita tu nombre, correo electrónico, perfil, contactos ni otros datos de tu cuenta de Google, y no puede ver otros archivos de tu Drive.</li>
+  <li><b>Datos a los que accede.</b> Elenco solicita un único permiso: <code>https://www.googleapis.com/auth/drive.file</code>. Da acceso solo a la hoja de la compañía que Elenco crea en el Google Drive de quien la crea, o que tú seleccionas en el selector de Google. Elenco no solicita tu nombre, perfil, contactos ni otros datos de tu cuenta de Google, y no puede ver otros archivos de tu Drive. Con ese mismo permiso, Elenco pregunta a Google Drive con qué cuenta has iniciado sesión (tu dirección de correo) y la guarda solo en tu dispositivo, para que la próxima vez Google pueda iniciar tu sesión sin pedirte que elijas una cuenta.</li>
   <li><b>Uso de los datos.</b> La hoja se usa únicamente para guardar y leer el texto de la obra y los comentarios compartidos de tu compañía (texto del comentario, su posición en la obra, el nombre que escribiste, tu papel, un identificador aleatorio del autor y la fecha y hora), para que todos los miembros vean el mismo texto y comentarios. No se usa para ningún otro fin.</li>
   <li><b>Cesión de datos.</b> Elenco no vende, alquila ni transfiere datos de usuario de Google a nadie. No se comparten con terceros, no se usan con fines publicitarios ni para desarrollar, mejorar o entrenar modelos de inteligencia artificial o aprendizaje automático. Elenco no usa las API de Google ni los datos de usuario de Google para generar imágenes ni ningún otro contenido con IA. Los miembros de tu compañía ven la hoja porque quien la creó la comparte con ellos.</li>
-  <li><b>Almacenamiento y protección.</b> Elenco no tiene servidores ni bases de datos propios. Las solicitudes van directamente de tu navegador a Google por HTTPS; la hoja la almacena y protege Google en el Drive de quien la creó. El token temporal de acceso de Google se guarda solo en el almacenamiento de sesión de tu navegador y caduca en una hora. El desarrollador no tiene acceso a tu token ni a tu hoja.</li>
+  <li><b>Almacenamiento y protección.</b> Elenco no tiene servidores ni bases de datos propios. Las solicitudes van directamente de tu navegador a Google por HTTPS; la hoja la almacena y protege Google en el Drive de quien la creó. El token temporal de acceso de Google y la dirección de correo de la cuenta con la que iniciaste sesión se guardan solo en el almacenamiento del navegador de tu dispositivo; el token caduca en una hora. La dirección de correo solo se envía a Google, como sugerencia de inicio de sesión. El desarrollador no tiene acceso a tu token, a tu correo ni a tu hoja.</li>
   <li><b>Conservación y eliminación.</b> La hoja se conserva en el Google Drive de quien la creó hasta que esa persona la elimine; al eliminarla se borran el texto y todos los comentarios compartidos. Puedes retirar el acceso de Elenco en cualquier momento en <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">myaccount.google.com/permissions</a>; los datos del navegador se eliminan al borrar la obra en la aplicación o los datos del sitio. Para pedir ayuda con la eliminación, escribe a <a href="mailto:alkosu.es@gmail.com">alkosu.es@gmail.com</a>.</li>
 </ul>
 
@@ -140,14 +141,15 @@
   <li>tus comentarios, incluidos los privados («Solo yo»);</li>
   <li>el nombre que indicaste para firmar los comentarios y un identificador aleatorio con el que la aplicación reconoce tus comentarios;</li>
   <li>los ajustes: tamaño del texto, modo noche e idioma;</li>
-  <li>un token temporal de acceso de Google (hasta que cierres la pestaña y como máximo una hora).</li>
+  <li>un token temporal de acceso de Google (como máximo una hora, para no tener que iniciar sesión otra vez al volver a abrir la aplicación);</li>
+  <li>la dirección de correo de la cuenta de Google con la que iniciaste sesión, usada solo como sugerencia de inicio de sesión para Google.</li>
 </ul>
 <p>Los archivos que abres (txt, docx, pdf, fdx, fountain) se procesan en tu navegador y no se envían a ningún sitio salvo que crees una compañía. Estos datos no se envían al desarrollador. Puedes eliminarlos borrando la obra en «Mis obras» o borrando los datos del sitio en tu navegador.</p>
 
 <h2>2. Trabajo en común a través de Google Drive</h2>
 <p>Cuando creas una compañía o te unes a una, la aplicación actúa con Google en tu nombre.</p>
 <ul>
-  <li><b>Inicio de sesión con Google.</b> La aplicación solo solicita el permiso <code>drive.file</code>: acceso a los archivos que ella misma ha creado y a los que tú eliges expresamente en la ventana de Google. No tiene acceso a otros archivos de tu Drive, a tu correo, a tus contactos ni a tu perfil. La aplicación no recibe tu dirección de correo electrónico.</li>
+  <li><b>Inicio de sesión con Google.</b> La aplicación solo solicita el permiso <code>drive.file</code>: acceso a los archivos que ella misma ha creado y a los que tú eliges expresamente en la ventana de Google. No tiene acceso a otros archivos de tu Drive, a tu correo, a tus contactos ni a tu perfil. La aplicación conoce la dirección de correo de la cuenta con la que iniciaste sesión solo para devolvérsela a Google como sugerencia de inicio de sesión; se queda en tu dispositivo y no se envía al desarrollador ni a nadie más.</li>
   <li><b>Crear una compañía.</b> En el Google Drive de quien la crea se genera una hoja de cálculo llamada «Elenco — título de la obra». En ella se guardan el texto de la obra e información técnica. La hoja se comparte como «Cualquier persona con el enlace puede editar»; de lo contrario, los miembros no podrían añadir comentarios.</li>
   <li><b>Comentarios compartidos</b> («Todos»): se guardan en esa hoja el texto del comentario, su posición en la obra y el fragmento de texto que lo rodea, el nombre que indicaste, el papel, un identificador aleatorio del autor y la fecha y hora. Los ve cualquiera que tenga el enlace de la compañía.</li>
   <li><b>Editar o eliminar</b> un comentario compartido añade a la hoja una nueva fila de marca. La fila anterior permanece en la hoja hasta que quien creó la compañía la borre manualmente.</li>
@@ -188,7 +190,7 @@
 
 <section class="lang-block" id="ru" lang="ru">
 <h1>Политика конфиденциальности</h1>
-<p class="meta">Elenco · действует с 6 декабря 2026 г.</p>
+<p class="meta">Elenco · действует с 6 декабря 2026 г. · обновлена 31 декабря 2026 г.</p>
 
 <p>Elenco — бесплатное веб-приложение для заучивания ролей и совместной работы труппы с текстом пьесы. Его разработчик и ответственное лицо — Алексей Косулин, связаться можно по адресу <a href="mailto:alkosu.es@gmail.com">alkosu.es@gmail.com</a>.</p>
 <p>Коротко: у приложения нет своего сервера и базы данных. Разработчик не получает и не видит ваши тексты, комментарии и данные Google-аккаунта. Всё хранится либо в вашем браузере, либо в Google-таблице на Диске человека, который создал труппу.</p>
@@ -196,10 +198,10 @@
 <h2>Данные пользователей Google</h2>
 <p>Этот раздел кратко описывает, как Elenco обращается с данными, полученными через API Google. Он касается только тех, кто решил войти через Google для совместной работы с труппой.</p>
 <ul>
-  <li><b>К каким данным есть доступ.</b> Elenco запрашивает один доступ: <code>https://www.googleapis.com/auth/drive.file</code>. Он открывает только таблицу труппы, которую Elenco создаёт на Google Диске создателя или которую вы сами выбираете в окне Google. Elenco не запрашивает ваше имя, адрес почты, профиль, контакты и другие данные Google-аккаунта и не видит другие файлы на вашем Диске.</li>
+  <li><b>К каким данным есть доступ.</b> Elenco запрашивает один доступ: <code>https://www.googleapis.com/auth/drive.file</code>. Он открывает только таблицу труппы, которую Elenco создаёт на Google Диске создателя или которую вы сами выбираете в окне Google. Elenco не запрашивает ваше имя, профиль, контакты и другие данные Google-аккаунта и не видит другие файлы на вашем Диске. В рамках того же доступа Elenco узнаёт у Google Диска, под каким аккаунтом вы вошли (адрес почты), и хранит его только на вашем устройстве, чтобы в следующий раз Google впустил вас без выбора аккаунта.</li>
   <li><b>Как используются.</b> Таблица нужна только для хранения и чтения текста пьесы и общих комментариев труппы (текст комментария, место в пьесе, указанное вами имя, роль, случайный идентификатор автора и время), чтобы все участники видели одно и то же. Ни для чего другого она не используется.</li>
   <li><b>Передача.</b> Elenco не продаёт, не сдаёт в аренду и никому не передаёт данные пользователей Google. Они не передаются третьим лицам, не используются для рекламы, для разработки, улучшения или обучения моделей искусственного интеллекта и машинного обучения. Elenco не использует API и данные Google для создания изображений или иного контента с помощью ИИ. Участники труппы видят таблицу, потому что её создатель открыл им доступ.</li>
-  <li><b>Хранение и защита.</b> Своих серверов и баз данных у Elenco нет. Запросы идут из вашего браузера напрямую в Google по HTTPS; таблицу хранит и защищает Google на Диске создателя. Временный ключ доступа Google хранится только в сессионной памяти браузера и истекает в течение часа. У разработчика нет доступа ни к ключу, ни к таблице.</li>
+  <li><b>Хранение и защита.</b> Своих серверов и баз данных у Elenco нет. Запросы идут из вашего браузера напрямую в Google по HTTPS; таблицу хранит и защищает Google на Диске создателя. Временный ключ доступа Google и адрес аккаунта, под которым вы вошли, хранятся только в памяти браузера на вашем устройстве; ключ истекает в течение часа. Адрес почты передаётся только самому Google как подсказка при входе. У разработчика нет доступа ни к ключу, ни к адресу, ни к таблице.</li>
   <li><b>Срок хранения и удаление.</b> Таблица хранится на Google Диске создателя, пока он её не удалит; удаление таблицы стирает текст и все общие комментарии. Отозвать доступ Elenco можно в любой момент на <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">myaccount.google.com/permissions</a>; данные в браузере удаляются вместе с пьесой в приложении или при очистке данных сайта. За помощью с удалением пишите на <a href="mailto:alkosu.es@gmail.com">alkosu.es@gmail.com</a>.</li>
 </ul>
 
@@ -210,14 +212,15 @@
   <li>ваши комментарии, включая личные («Только мне»);</li>
   <li>имя, которое вы указали для подписи комментариев, и случайный идентификатор, по которому приложение узнаёт ваши комментарии;</li>
   <li>настройки: размер текста, ночной режим;</li>
-  <li>временный ключ доступа Google (только до закрытия вкладки и не дольше часа).</li>
+  <li>временный ключ доступа Google (не дольше часа, чтобы после повторного открытия приложения не входить заново);</li>
+  <li>адрес Google-аккаунта, под которым вы вошли, — только как подсказка для Google при входе.</li>
 </ul>
 <p>Файлы, которые вы открываете (txt, docx, pdf, fdx, fountain), разбираются прямо в браузере и никуда не отправляются, пока вы сами не создадите труппу. Эти данные не передаются разработчику. Удалить их можно, удалив пьесу в «Моих пьесах» или очистив данные сайта в браузере.</p>
 
 <h2>2. Совместная работа через Google Диск</h2>
 <p>Если вы создаёте труппу или присоединяетесь к ней, приложение работает с Google от вашего имени.</p>
 <ul>
-  <li><b>Вход через Google.</b> Приложение запрашивает только доступ <code>drive.file</code>: к файлам, которые оно само создало, и к файлам, которые вы явно выбрали в окне Google. Доступа к другим файлам вашего Диска, почте, контактам и профилю у приложения нет. Ваш адрес электронной почты приложение не получает.</li>
+  <li><b>Вход через Google.</b> Приложение запрашивает только доступ <code>drive.file</code>: к файлам, которые оно само создало, и к файлам, которые вы явно выбрали в окне Google. Доступа к другим файлам вашего Диска, почте, контактам и профилю у приложения нет. Адрес аккаунта, под которым вы вошли, приложение узнаёт только для того, чтобы передать его обратно Google как подсказку при входе; он остаётся на вашем устройстве и не передаётся ни разработчику, ни кому-либо ещё.</li>
   <li><b>Создание труппы.</b> На Google Диске создателя создаётся таблица «Elenco — название пьесы». В неё записываются текст пьесы и служебная информация. Доступ к таблице открывается всем, у кого есть ссылка, с правом редактирования, — иначе участники не смогут добавлять комментарии.</li>
   <li><b>Общие комментарии</b> («Видят все») записываются в эту таблицу: текст комментария, место в пьесе и фрагмент текста вокруг него, указанное вами имя, роль, случайный идентификатор автора и время. Их видят все, у кого есть ссылка на труппу.</li>
   <li><b>Удаление и правка</b> общего комментария добавляют в таблицу новую строку-отметку. Прежняя строка остаётся в таблице, пока создатель труппы не удалит её вручную.</li>
