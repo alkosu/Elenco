@@ -1,0 +1,25 @@
+{
+  "id": "/Elenco/app/",
+  "name": "Elenco",
+  "short_name": "Elenco",
+  "description": "Learn your lines and rehearse with your theatre company. Aprende tu papel y ensaya con tu compañía. Учи роль и репетируй с труппой.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#141210",
+  "theme_color": "#141210",
+  "categories": ["education", "entertainment", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "screenshots/en-1.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow", "label": "Rehearse line by line" },
+    { "src": "screenshots/en-2.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow", "label": "Pick your role" },
+    { "src": "screenshots/en-3.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow", "label": "Notes in the script" }
+  ]
+}

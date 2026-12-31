@@ -1,0 +1,6 @@
+# Ключ подписи и его пароли в репозиторий не кладём
+*.keystore
+*.jks
+*.aab
+*.apk
+signing-key-info.txt

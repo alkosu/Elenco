@@ -8,6 +8,8 @@
 | `app/index.html` | само приложение — один файл |
 | `privacy.html`, `terms.html` | политика конфиденциальности и условия использования (es, en, ru) |
 | `guide.html` | визуальная инструкция на трёх языках (en, es, ru); собирается скриптом `tools/guide/gen_guide.py` |
+| `app/manifest.webmanifest`, `app/sw.js`, `app/icons/` | PWA: установка на главный экран и работа без сети |
+| `tools/android/` | подготовка к Google Play (TWA): настройки сборки, assetlinks, тексты для Play — см. `tools/android/README.md` |
 
 Сайт: `https://alkosu.github.io/Elenco/` — страница о приложении, `https://alkosu.github.io/Elenco/app/` — приложение.
 
